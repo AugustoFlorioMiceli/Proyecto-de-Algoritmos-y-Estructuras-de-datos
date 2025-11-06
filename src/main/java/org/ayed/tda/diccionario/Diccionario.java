@@ -51,6 +51,8 @@ public class Diccionario<C, V> {
         return hashear(clave) % tamanioTabla;
     }
 
+
+
     /**
      * Calcula el tamaño de la tabla.
      * Debe ser el primer número primo que permita guardar
@@ -61,10 +63,22 @@ public class Diccionario<C, V> {
      *                Ya validado.
      * @return el tamaño de la tabla.
      */
+
     private int calcularTamanioTabla(int tamanio) {
-        // Implementar.
-        return 0;
+
+
+        // Calcular tamaño mínimo necesario según factor de carga
+        int tamanioMinimo = (int) Math.ceil(tamanio / factorDeCarga);
+
+        // Buscar el primer número primo >= tamanioMinimo
+        int candidato = tamanioMinimo;
+        while (!esPrimo(candidato)) {
+            candidato++;
+        }
+
+        return candidato;
     }
+
 
     /**
      * Constructor.
@@ -81,8 +95,27 @@ public class Diccionario<C, V> {
      *                              de carga no es válido.
      */
     public Diccionario(int tamanio, double factorDeCarga) {
-        // Implementar.
+
+        if (tamanio <= 0) {
+            throw new ExcepcionDiccionario("El tamaño debe ser positivo");
+        }
+        if (factorDeCarga <= 0 || factorDeCarga > 1) {
+            throw new ExcepcionDiccionario("El factor de carga debe estar entre 0 y 1");
+        }
+
+        this.factorDeCarga = factorDeCarga;
+        this.tamanioTabla = calcularTamanioTabla(tamanio);
+        this.cantidadDatos = 0;
+        this.datos = new VectorEstatico<>(this.tamanioTabla);
+
+        // Inicializar cada posición con una lista vacía
+        for (int i = 0; i < this.tamanioTabla; i++) {
+            this.datos.agregar(new Lista<>());
+        }
+
     }
+
+
 
     /**
      * Constructor. Usa el factor de carga por defecto.
@@ -94,6 +127,7 @@ public class Diccionario<C, V> {
     public Diccionario(int tamanio) {
         this(tamanio, FACTOR_DEFAULT);
     }
+
 
     /**
      * Constructor de copia de Diccionario.
@@ -112,6 +146,8 @@ public class Diccionario<C, V> {
         cantidadDatos = diccionario.cantidadDatos;
     }
 
+
+
     /**
      * Agrega un mapeo {clave, valor} al diccionario.
      * Si ya existía la clave en el diccionario, reemplaza
@@ -122,9 +158,36 @@ public class Diccionario<C, V> {
      * @return el valor anterior. Si no había un valor
      * anterior, devuelve null.
      */
+
     public V agregar(C clave, V valor) {
-        // Implementar.
-        return (V) new Object();
+
+        int hash = hashear(clave);
+        int indice = Math.abs(hash % tamanioTabla);
+
+        Lista<Tupla<C, V>> lista = datos.dato(indice);
+
+        // Buscar si la clave ya existe en la lista
+        for (int i = 0; i < lista.tamanio(); i++) {
+            Tupla<C, V> tupla = lista.dato(i);
+            C claveExistente = tupla.clave();
+
+            // Comparar claves (manejar null)
+            boolean clavesIguales = (clave == null && claveExistente == null) ||
+                    (clave != null && clave.equals(claveExistente));
+
+            if (clavesIguales) {
+                // Clave duplicada: guardar valor anterior y reemplazar tupla
+                V valorAnterior = tupla.valor();
+                lista.agregar(new Tupla<>(clave, valor), i); // Reemplazar tupla completa
+                return valorAnterior;
+            }
+        }
+
+        // Clave nueva: agregar tupla a la lista
+        lista.agregar(new Tupla<>(clave, valor));
+        cantidadDatos++;
+
+        return null;
     }
 
     /**
@@ -140,8 +203,37 @@ public class Diccionario<C, V> {
      * un valor, devuelve null.
      */
     public V eliminar(C clave) {
-        // Implementar.
-        return (V) new Object();
+
+
+        int hash = hashear(clave);
+        int indice = Math.abs(hash % tamanioTabla);
+
+        Lista<Tupla<C, V>> lista = datos.dato(indice);
+
+        // Buscar la clave en la lista
+        for (int i = 0; i < lista.tamanio(); i++) {
+
+            Tupla<C, V> tupla = lista.dato(i);
+            C claveExistente = tupla.clave();
+
+            // Comparar claves (manejar null)
+            boolean clavesIguales = (clave == null && claveExistente == null) ||
+                    (clave != null && clave.equals(claveExistente));
+
+            if (clavesIguales) {
+
+                // Clave encontrada: eliminar y devolver valor
+                V valorEliminado = tupla.valor();
+                lista.eliminar(i);
+                cantidadDatos--;
+                return valorEliminado;
+
+            }
+        }
+
+        // Clave no encontrada
+        return null;
+
     }
 
     /**
@@ -152,9 +244,32 @@ public class Diccionario<C, V> {
      * @return el valor buscado. Si no existe, devuelve
      * null.
      */
+
     public V obtenerValor(C clave) {
-        // Implementar.
-        return (V) new Object();
+
+        int hash = hashear(clave);
+        int indice = Math.abs(hash % tamanioTabla);
+
+        Lista<Tupla<C, V>> lista = datos.dato(indice);
+
+        // Buscar la clave en la lista
+        for (int i = 0; i < lista.tamanio(); i++) {
+
+            Tupla<C, V> tupla = lista.dato(i);
+            C claveExistente = tupla.clave();
+
+            // Comparar claves (manejar null)
+            boolean clavesIguales = (clave == null && claveExistente == null) ||
+                    (clave != null && clave.equals(claveExistente));
+
+            if (clavesIguales) {
+                // Clave encontrada: devolver valor
+                return tupla.valor();
+            }
+        }
+
+        // Clave no encontrada
+        return null;
     }
 
     /**
@@ -163,8 +278,7 @@ public class Diccionario<C, V> {
      * @return el tamaño del diccionario.
      */
     public int tamanio() {
-        // Implementar.
-        return 0;
+        return cantidadDatos;
     }
 
     /**
@@ -173,8 +287,7 @@ public class Diccionario<C, V> {
      * @return true si el diccionario está vacío.
      */
     public boolean vacio() {
-        // Implementar.
-        return true;
+        return cantidadDatos == 0;
     }
 
     /**
@@ -196,4 +309,32 @@ public class Diccionario<C, V> {
         }
         return valores;
     }
+
+    /**
+     * Verifica si un numero es primo.
+     *
+     * @param n Numero a verificar.
+     * @return true si es primo, false en caso contrario.
+     */
+    private boolean esPrimo(int n) {
+        if (n <= 1) {
+            return false;
+        }
+        if (n == 2) {
+            return true;
+        }
+        if (n % 2 == 0) {
+            return false;
+        }
+
+        // Verificar divisores impares hasta la raíz cuadrada
+        for (int i = 3; i * i <= n; i += 2) {
+            if (n % i == 0) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
 }

@@ -9,7 +9,11 @@ public class Cola<T> {
      * Constructor de Cola.
      */
     public Cola() {
-        // Implementar.
+
+        this.primero = null;
+        this.ultimo = null;
+        this.cantidadDatos = 0;
+
     }
 
     /**
@@ -20,7 +24,27 @@ public class Cola<T> {
      * @throws ExcepcionLista si la cola es nula.
      */
     public Cola(Cola<T> cola) {
-        // Implementar.
+
+
+        if (cola == null) {
+            throw new ExcepcionLista("La cola no puede ser nula");
+        }
+
+        this.primero = null;
+        this.ultimo = null;
+        this.cantidadDatos = 0;
+
+        if (cola.vacio()) {
+            return;
+        }
+
+        // Copiar todos los elementos manteniendo el orden first in first out
+        Nodo<T> actual = cola.primero;
+        while (actual != null) {
+            this.agregar(actual.dato);
+            actual = actual.siguiente;
+        }
+
     }
 
     /**
@@ -28,8 +52,23 @@ public class Cola<T> {
      *
      * @param dato Dato a agregar.
      */
+
     public void agregar(T dato) {
-        // Implementar.
+
+        Nodo<T> nuevoNodo = new Nodo<>(dato);
+
+        if (this.vacio()) {
+            // Cola vacía: el nuevo nodo es tanto primero como último
+            this.primero = nuevoNodo;
+            this.ultimo = nuevoNodo;
+        } else {
+            // Agregar al final
+            nuevoNodo.anterior = this.ultimo;
+            this.ultimo.siguiente = nuevoNodo;
+            this.ultimo = nuevoNodo;
+        }
+
+        this.cantidadDatos++;
     }
 
     /**
@@ -39,9 +78,27 @@ public class Cola<T> {
      * @throws ExcepcionLista si la cola está vacía.
      */
     public T eliminar() {
-        // Implementar.
-        return (T) new Object();
+
+        if (this.vacio()) {
+            throw new ExcepcionLista("La cola está vacía");
+        }
+
+        T dato = this.primero.dato;
+        this.primero = this.primero.siguiente;
+
+        if (this.primero == null) {
+            // La cola quedo vacía
+            this.ultimo = null;
+        } else {
+            // Desenlazar el nodo anterior
+            this.primero.anterior = null;
+        }
+
+        this.cantidadDatos--;
+        return dato;
     }
+
+
 
     /**
      * Obtiene el siguiente dato de la cola (FIFO).
