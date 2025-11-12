@@ -8,7 +8,8 @@ public class Pila<T> {
      * Constructor de Pila.
      */
     public Pila() {
-        // Implementar.
+        this.ultimo = null;
+        this.cantidadDatos = 0;
     }
 
     /**
@@ -19,7 +20,24 @@ public class Pila<T> {
      * @throws ExcepcionLista si la pila es nula.
      */
     public Pila(Pila<T> pila) {
-        // Implementar.
+        if (pila == null) {
+            throw new ExcepcionLista("No se puede copiar una pila nula...");
+        }
+
+        this.ultimo = null;
+        this.cantidadDatos = 0;
+
+        Pila<T> auxiliar = new Pila<T>();
+        Nodo<T> actual = pila.ultimo;
+
+        while (actual != null) {
+            auxiliar.agregar(actual.obtenerDato());
+            actual = actual.obtenerAnterior();
+        }
+
+        while (!auxiliar.vacio()) {
+            this.agregar(auxiliar.eliminar());
+        }
     }
 
     /**
@@ -28,7 +46,16 @@ public class Pila<T> {
      * @param dato Dato a agregar.
      */
     public void agregar(T dato) {
-        // Implementar.
+        Nodo<T> nuevo = new Nodo<T>(dato);
+
+        if (vacio()) {
+            ultimo = nuevo;
+        } else {
+            nuevo.cambiarAnterior(ultimo);
+            ultimo = nuevo;
+        }
+
+        cantidadDatos++;
     }
 
     /**
@@ -38,8 +65,15 @@ public class Pila<T> {
      * @throws ExcepcionLista si la pila está vacía.
      */
     public T eliminar() {
-        // Implementar.
-        return (T) new Object();
+        if (vacio()) {
+            throw new ExcepcionLista("La pila está vacía, no hay elementos a eliminar...");
+        }
+
+        T dato = ultimo.obtenerDato();
+        ultimo = ultimo.obtenerAnterior();
+        cantidadDatos--;
+
+        return dato;
     }
 
     /**
@@ -49,8 +83,11 @@ public class Pila<T> {
      * @throws ExcepcionLista si la pila está vacía.
      */
     public T siguiente() {
-        // Implementar.
-        return (T) new Object();
+        if (vacio()) {
+            throw new ExcepcionLista("La pila está vacía, no hay elementos en la cima...");
+        }
+
+        return ultimo.obtenerDato();
     }
 
     /**
@@ -59,8 +96,7 @@ public class Pila<T> {
      * @return el tamaño de la pila.
      */
     public int tamanio() {
-        // Implementar.
-        return 0;
+        return cantidadDatos;
     }
 
     /**
@@ -69,7 +105,6 @@ public class Pila<T> {
      * @return true si la pila está vacía.
      */
     public boolean vacio() {
-        // Implementar.
-        return true;
+        return (ultimo == null);
     }
 }

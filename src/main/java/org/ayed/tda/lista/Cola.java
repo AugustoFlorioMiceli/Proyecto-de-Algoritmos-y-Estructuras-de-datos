@@ -9,7 +9,6 @@ public class Cola<T> {
      * Constructor de Cola.
      */
     public Cola() {
-
         this.primero = null;
         this.ultimo = null;
         this.cantidadDatos = 0;
@@ -107,8 +106,11 @@ public class Cola<T> {
      * @throws ExcepcionLista si la cola está vacía.
      */
     public T siguiente() {
-        // Implementar.
-        return (T) new Object();
+        if (vacio()) {
+            throw new ExcepcionLista("La cola está vacía, no hay elementos a devolver...");
+        }
+
+        return primero.obtenerDato();
     }
 
     /**
@@ -117,8 +119,7 @@ public class Cola<T> {
      * @return el tamaño de la cola.
      */
     public int tamanio() {
-        // Implementar.
-        return 0;
+        return cantidadDatos;
     }
 
     /**
@@ -127,7 +128,6 @@ public class Cola<T> {
      * @return true si la cola está vacía.
      */
     public boolean vacio() {
-        // Implementar.
-        return true;
+        return (primero == null && ultimo == null);
     }
 }
