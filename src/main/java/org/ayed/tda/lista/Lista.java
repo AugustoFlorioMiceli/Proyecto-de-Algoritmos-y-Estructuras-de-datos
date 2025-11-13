@@ -11,7 +11,9 @@ public class Lista<T> {
      * Constructor de Lista.
      */
     public Lista() {
-        // Implementar.
+        this.primero = null;
+        this.ultimo = null;
+        this.cantidadDatos = 0;
     }
 
     /**
@@ -22,7 +24,20 @@ public class Lista<T> {
      * @throws ExcepcionLista si la lista es nula.
      */
     public Lista(Lista<T> lista) {
-        // Implementar.
+        if (lista == null) {
+            throw new ExcepcionLista("No se puede copiar una lista nula");
+        }
+
+        this.primero = null;
+        this.ultimo = null;
+        this.cantidadDatos = 0;
+
+        Nodo<T> actual = lista.primero;
+
+        while (actual != null) {
+            this.agregar(actual.obtenerDato());
+            actual = actual.obtenerSiguiente();
+        }
     }
 
     /**
@@ -31,7 +46,17 @@ public class Lista<T> {
      * @param dato Dato a agregar.
      */
     public void agregar(T dato) {
-        // Implementar.
+        Nodo<T> nuevo = new Nodo<T>(dato);
+
+        if (vacio()) {
+            primero = ultimo = nuevo;
+        } else {
+            ultimo.cambiarSiguiente(nuevo);
+            nuevo.cambiarAnterior(ultimo);
+            ultimo = nuevo;
+        }
+
+        cantidadDatos++;
     }
 
     /**
@@ -53,7 +78,42 @@ public class Lista<T> {
      * @throws ExcepcionLista si el índice no es válido.
      */
     public void agregar(T dato, int indice) {
-        // Implementar.
+        if (indice < 0 || indice > cantidadDatos) {
+            throw new ExcepcionLista("El índice no está dentro del rango permitido...");
+        }
+
+        Nodo<T> nuevo = new Nodo<T>(dato);
+
+        if (vacio()) {
+            primero = ultimo = nuevo;
+        }
+        else if (indice == 0) {
+            nuevo.cambiarSiguiente(primero);
+            primero.cambiarAnterior(nuevo);
+            primero = nuevo;
+        }
+        else if (indice == cantidadDatos) {
+            ultimo.cambiarSiguiente(nuevo);
+            nuevo.cambiarAnterior(ultimo);
+            ultimo = nuevo;
+        }
+        else {
+            Nodo<T> actual = primero;
+
+            for (int i = 0; i < indice; i++) {
+                actual = actual.obtenerSiguiente();
+            }
+
+            Nodo<T> anterior = actual.obtenerAnterior();
+
+            nuevo.cambiarSiguiente(actual);
+            nuevo.cambiarAnterior(anterior);
+
+            anterior.cambiarSiguiente(nuevo);
+            actual.cambiarAnterior(nuevo);
+        }
+
+        cantidadDatos++;
     }
 
     /**
@@ -63,8 +123,21 @@ public class Lista<T> {
      * @throws ExcepcionLista si la lista está vacía.
      */
     public T eliminar() {
-        // Implementar.
-        return (T) new Object();
+        if (vacio()) {
+            throw new ExcepcionLista("La lista se encuentra vacía...");
+        }
+
+        T dato = ultimo.obtenerDato();
+        ultimo = ultimo.obtenerAnterior();
+
+        if (ultimo != null) {
+            ultimo.cambiarSiguiente(null);
+        } else {
+            primero = null;
+        }
+        cantidadDatos--;
+
+        return dato;
     }
 
     /**
@@ -83,10 +156,67 @@ public class Lista<T> {
      *               No puede ser negativo.
      *               No puede ser mayor o igual que el tamaño de la lista.
      * @return el dato eliminado.
+     * @throws ExcepcionLista si la lista está vacía.
+     *                        si el índice está fuera del rango permitido.
      */
     public T eliminar(int indice) {
-        // Implementar.
-        return (T) new Object();
+        if (vacio()) {
+            throw new ExcepcionLista("La lista se encuentra vacía...");
+        }
+
+        if (indice < 0 || indice >= cantidadDatos) {
+            throw new ExcepcionLista("El índice no está dentro del rango permitido...");
+        }
+
+        Nodo<T> actual;
+
+        if (indice < cantidadDatos / 2) {
+            actual = primero;
+
+            for (int i = 0; i < indice; i++) {
+                actual = actual.obtenerSiguiente();
+            }
+        } else {
+            actual = ultimo;
+
+            for (int i = cantidadDatos - 1; i > indice; i--) {
+                actual = actual.obtenerAnterior();
+            }
+        }
+
+        T datoEliminado = actual.obtenerDato();
+
+        if (actual == primero) {
+            primero = actual.obtenerSiguiente();
+
+            if (primero != null) {
+                primero.cambiarAnterior(null);
+            } else {
+                ultimo = null;
+            }
+        }
+
+        else if (actual == ultimo) {
+            ultimo = ultimo.obtenerAnterior();
+
+            if (ultimo != null) {
+                ultimo.cambiarSiguiente(null);
+            } else {
+                primero = null;
+            }
+        }
+
+        else {
+            Nodo<T> anterior = actual.obtenerAnterior();
+            Nodo<T> siguiente = actual.obtenerSiguiente();
+
+            anterior.cambiarSiguiente(siguiente);
+            siguiente.cambiarAnterior(anterior);
+        }
+
+        cantidadDatos--;
+
+        return datoEliminado;
     }
 
     /**
@@ -96,11 +226,37 @@ public class Lista<T> {
      *               No puede ser negativo.
      *               No puede ser mayor o igual que el tamaño de la lista.
      * @return el dato en el índice indicado.
-     * @throws ExcepcionLista si el índice no es válido.
+     * @throws ExcepcionLista si la lista está vacía.
+     *                        si el índice no es válido
      */
     public T dato(int indice) {
-        // Implementar.
-        return (T) new Object();
+        if (vacio()) {
+            throw new ExcepcionLista("La lista se encuentra vacía...");
+        }
+
+        if (indice < 0 || indice >= cantidadDatos) {
+            throw new ExcepcionLista("El índice no está dentro del rango permitido...");
+        }
+
+        Nodo<T> actual;
+
+        if (indice < cantidadDatos / 2) {
+            actual = primero;
+
+            for (int i = 0; i < indice; i++) {
+                actual = actual.obtenerSiguiente();
+            }
+        }
+
+        else {
+            actual = ultimo;
+
+            for (int i = cantidadDatos - 1; i > indice; i--) {
+                actual = actual.obtenerAnterior();
+            }
+        }
+
+        return actual.obtenerDato();
     }
 
     /**
@@ -110,10 +266,37 @@ public class Lista<T> {
      * @param indice Índice del dato a modificar.
      *               No puede ser negativo.
      *               No puede ser mayor o igual que el tamaño de la lista.
-     * @throws ExcepcionLista si el índice no es válido.
+     * @throws ExcepcionLista si la lista está vacía.
+     *                        si el índice no es válido
      */
     public void modificarDato(T dato, int indice) {
-        // Implementar.
+        if (vacio()) {
+            throw new ExcepcionLista("La lista se encuentra vacía...");
+        }
+
+        if (indice < 0 || indice >= cantidadDatos) {
+            throw new ExcepcionLista("El índice no está dentro del rango permitido...");
+        }
+
+        Nodo<T> actual;
+
+        if (indice < cantidadDatos / 2) {
+            actual = primero;
+
+            for (int i = 0; i < indice; i++) {
+                actual = actual.obtenerSiguiente();
+            }
+        }
+
+        else {
+            actual = ultimo;
+
+            for (int i = cantidadDatos - 1; i > indice; i--) {
+                actual = actual.obtenerAnterior();
+            }
+        }
+
+        actual.cambiarDato(dato);
     }
 
     /**
@@ -122,8 +305,7 @@ public class Lista<T> {
      * @return el tamaño de la lista.
      */
     public int tamanio() {
-        // Implementar.
-        return 0;
+        return cantidadDatos;
     }
 
     /**
@@ -132,8 +314,7 @@ public class Lista<T> {
      * @return true si la lista está vacía.
      */
     public boolean vacio() {
-        // Implementar.
-        return true;
+        return (primero == null && ultimo == null);
     }
 
     /**
@@ -144,8 +325,7 @@ public class Lista<T> {
      * @see Iterador
      */
     public Iterador<T> iterador() {
-        // Implementar.
-        return (Iterador<T>) new Object();
+        return new IteradorLista<>(this);
     }
 
     /**
@@ -160,7 +340,6 @@ public class Lista<T> {
      * @see Iterador
      */
     public Iterador<T> iterador(int indice) {
-        // Implementar.
-        return (Iterador<T>) new Object();
+        return new IteradorLista<>(this, indice);
     }
 }

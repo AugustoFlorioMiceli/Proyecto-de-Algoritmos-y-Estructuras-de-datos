@@ -29,4 +29,28 @@ class Nodo<T> {
     public Nodo(T dato) {
         this(dato, null, null);
     }
+
+    public T obtenerDato() {
+        return dato;
+    }
+
+    public void cambiarDato(T dato) {
+        this.dato = dato;
+    }
+
+    public Nodo<T> obtenerAnterior() {
+        return anterior;
+    }
+
+    public void cambiarAnterior(Nodo<T> anterior) {
+        this.anterior = anterior;
+    }
+
+    public Nodo<T> obtenerSiguiente() {
+        return siguiente;
+    }
+
+    public void cambiarSiguiente(Nodo<T> siguiente) {
+        this.siguiente = siguiente;
+    }
 }

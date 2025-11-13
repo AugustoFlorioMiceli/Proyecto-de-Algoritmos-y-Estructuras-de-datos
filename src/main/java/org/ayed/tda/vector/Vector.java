@@ -10,7 +10,9 @@ public class Vector<T> {
      */
     @SuppressWarnings("unchecked")
     public Vector() {
-        // Implementar.
+        this.tamanioFisico = 0;
+        this.tamanioLogico = 0;
+        this.datos = (T[]) new Object[this.tamanioFisico];
     }
 
     /**
@@ -22,7 +24,45 @@ public class Vector<T> {
      */
     @SuppressWarnings("unchecked")
     public Vector(Vector<T> vector) {
-        // Implementar.
+        if (vector == null)
+            throw new ExcepcionVector("el vector dado es nulo");
+        this.tamanioFisico = vector.tamanioFisico;
+        this.tamanioLogico = vector.tamanioLogico;
+        this.datos = (T[]) new Object[this.tamanioFisico];
+        for (int i = 0; i < this.tamanioLogico; i++) {
+            this.datos[i] = vector.datos[i];
+        }
+    }
+
+    private void redimensionarFactorUno(Vector<T> vector) {
+        this.tamanioFisico = vector.tamanioFisico + 1;
+        this.tamanioLogico = vector.tamanioLogico;
+        this.datos = (T[]) new Object[this.tamanioFisico];
+        for (int i = 0; i < this.tamanioLogico; i++) {
+            this.datos[i] = vector.datos[i];
+        }
+    }
+
+
+    /**
+     * elimina un espacio del vector
+     * el tamaño fisicp y logico se resta en uno
+     * @param vector
+     */
+    private void redimension_Eliminar_Espacio(Vector<T> vector) {
+        this.tamanioFisico = vector.tamanioFisico - 1;
+        this.tamanioLogico = vector.tamanioLogico - 1;
+        this.datos = (T[]) new Object[this.tamanioFisico];
+        for (int i = 0; i < this.tamanioLogico; i++) {
+            this.datos[i] = vector.datos[i];
+        }
+    }
+
+    public void mostrarElementos() {
+        for (int i = 0; i < this.tamanioLogico; i++) {
+            if (!(this.datos[i] == null))
+                System.out.println(this.datos[i]);
+        }
     }
 
     /**
@@ -31,13 +71,17 @@ public class Vector<T> {
      * @param dato Dato a agregar.
      */
     public void agregar(T dato) {
-        // Implementar.
+        if (this.tamanioLogico == tamanioFisico)
+            redimensionarFactorUno(new Vector<>(this));
+        this.datos[tamanioLogico] = dato;
+        this.tamanioLogico++;
     }
 
     /**
      * Agrega un dato al vector en el índice indicado.
      * <p>
      * Ejemplo:
+     *
      * <pre>
      * {@code
      * >> [1, 3, 2, 7, 0]
@@ -53,7 +97,19 @@ public class Vector<T> {
      * @throws ExcepcionVector si el índice no es válido.
      */
     public void agregar(T dato, int indice) {
-        // Implementar.
+        if (this.tamanioLogico >= this.tamanioFisico)
+            redimensionarFactorUno(new Vector<>(this));
+        if (indice < 0 || indice >= this.tamanioFisico)
+            throw new ExcepcionVector("indice invalido");
+        this.tamanioLogico++;
+        for (int i = indice; i < this.tamanioFisico - 1; i++) {
+            T g = this.datos[i];
+            this.datos[i] = dato;
+            if (i + 1 < this.tamanioFisico - 1)
+                dato = g;
+            else if (i + 1 == tamanioFisico - 1)
+                this.datos[i + 1] = g;
+        }
     }
 
     /**
@@ -63,14 +119,19 @@ public class Vector<T> {
      * @throws ExcepcionVector si el vector está vacío.
      */
     public T eliminar() {
-        // Implementar.
-        return (T) new Object();
+        if (this.tamanioLogico <= 0)
+            throw new ExcepcionVector("no ahi datos que eliminar");
+        T eliminado = this.datos[tamanioLogico - 1];
+        this.datos[this.tamanioLogico - 1] = null;
+        redimension_Eliminar_Espacio(new Vector<>(this));
+        return eliminado;
     }
 
     /**
      * Elimina el dato del vector en el índice indicado.
      * <p>
      * Ejemplo:
+     *
      * <pre>
      * {@code
      * >> [1, 3, 2, 7, 0]
@@ -87,8 +148,20 @@ public class Vector<T> {
      *                         o si el índice no es válido.
      */
     public T eliminar(int indice) {
-        // Implementar.
-        return (T) new Object();
+        if (indice < 0 || indice >= this.tamanioLogico)
+            throw new ExcepcionVector("indice no valido");
+        T datoeliminado = this.datos[indice];
+        this.datos[indice] = null;
+        T moverdato;
+        for (int i = indice; i < this.tamanioLogico; i++) {
+            if (i + 1 < this.tamanioLogico) {
+                moverdato = this.datos[i + 1];
+            } else
+                moverdato = null;
+            this.datos[i] = moverdato;
+        }
+        redimension_Eliminar_Espacio(new Vector<>(this));
+        return datoeliminado;
     }
 
     /**
@@ -101,8 +174,10 @@ public class Vector<T> {
      * @throws ExcepcionVector si el índice no es válido.
      */
     public T dato(int indice) {
-        // Implementar.
-        return (T) new Object();
+        if (indice < 0 || indice >= this.tamanioLogico)
+            throw new ExcepcionVector("indice no valido");
+        T dato = this.datos[indice];
+        return dato;
     }
 
     /**
@@ -115,7 +190,9 @@ public class Vector<T> {
      * @throws ExcepcionVector si el índice no es válido.
      */
     public void modificarDato(T dato, int indice) {
-        // Implementar.
+        if (indice < 0 || indice >= this.tamanioLogico)
+            throw new ExcepcionVector("indice no valido");
+        this.datos[indice] = dato;
     }
 
     /**
@@ -124,8 +201,7 @@ public class Vector<T> {
      * @return el tamaño del vector.
      */
     public int tamanio() {
-        // Implementar.
-        return 0;
+        return this.tamanioLogico;
     }
 
     /**
@@ -137,7 +213,7 @@ public class Vector<T> {
      * @return el tamaño máximo del vector.
      */
     public int tamanioMaximo() {
-        return tamanioFisico;
+        return this.tamanioFisico;
     }
 
     /**
@@ -146,7 +222,8 @@ public class Vector<T> {
      * @return true si el vector está vacío.
      */
     public boolean vacio() {
-        // Implementar.
-        return true;
+        return this.tamanioLogico == 0;
     }
+
 }
+
