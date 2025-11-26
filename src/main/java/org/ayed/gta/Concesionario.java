@@ -116,7 +116,7 @@ public class Concesionario
             vehiculo = vehiculos.dato(i);
             nombre = vehiculo.obtenerNombre().toLowerCase();
             posvehiculo = true;
-            for(int j = 0; j< nombre.length()&&j<auto.length()  ;j++)
+            for(int j = 0; j< nombre.length()&&j<auto.length()&&posvehiculo;j++)
             {
                 letra1 = nombre.charAt(j);
                 letra2 = auto.charAt(j);

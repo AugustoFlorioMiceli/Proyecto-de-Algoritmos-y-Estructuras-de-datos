@@ -13,8 +13,11 @@ public class Vehiculo {
     public TipoVehiculo tipo;
     public int precio;
     public int capacidadGasolina;
+    private int gasolinaactual;
+    private double kilometraje;
+    private int velocidadmaxima;
 
-    public Vehiculo(String nombre, TipoVehiculo tipo, int precio, int capacidadGasolina) {
+    public Vehiculo(String nombre, TipoVehiculo tipo, int precio, int capacidadGasolina, int velocidadmaxima) {
         if (precio <= 0)
             throw new IllegalArgumentException("precio invalido");
         if (capacidadGasolina <= 0)
@@ -23,6 +26,9 @@ public class Vehiculo {
         this.tipo = tipo;
         this.precio = precio;
         this.capacidadGasolina = capacidadGasolina;
+        this.gasolinaactual = 0;
+        this.kilometraje = 0.0;
+        this.velocidadmaxima = velocidadmaxima;
     }
 
     /**
@@ -65,6 +71,13 @@ public class Vehiculo {
             System.out.println("a ocurrido un eroor");
         }
     }
+    public void aumentarkm(int i){this.kilometraje += i;}
+
+    public int obtenerGasolinActual() { return this.gasolinaactual; }
+
+    public void  modificarGasolinaActual( int gasolina) {gasolinaactual = gasolina;}
+
+    public int obtenerVelocidad() { return this.velocidadmaxima; }
 
     public TipoVehiculo obtenerTipoVehiculo() { return this.tipo; }
 
