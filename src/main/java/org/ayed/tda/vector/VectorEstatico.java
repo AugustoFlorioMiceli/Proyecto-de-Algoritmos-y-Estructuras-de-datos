@@ -14,7 +14,14 @@ public class VectorEstatico<T> {
      */
     @SuppressWarnings("unchecked")
     public VectorEstatico(int tamanio) {
-        // Implementar.
+
+        if (tamanio < 0) {
+            throw new ExcepcionVector("El tamanio debe ser mayor o igual a 0");
+        }
+
+        this.tamanioFisico = tamanio;
+        this.tamanioLogico = 0;
+        this.datos = (T[]) new Object[tamanioFisico];
     }
 
     /**
@@ -26,7 +33,17 @@ public class VectorEstatico<T> {
      */
     @SuppressWarnings("unchecked")
     public VectorEstatico(VectorEstatico<T> vectorEstatico) {
-        // Implementar.
+        if (vectorEstatico == null) {
+            throw new ExcepcionVector("El vector es nulo");
+        }
+
+        this.tamanioFisico = vectorEstatico.tamanioFisico;
+        this.tamanioLogico = vectorEstatico.tamanioLogico;
+        this.datos = (T[]) new Object[tamanioFisico];
+
+        for (int i = 0; i < tamanioLogico; i++) {
+            this.datos[i] = vectorEstatico.datos[i];
+        }
     }
 
     /**
@@ -36,30 +53,32 @@ public class VectorEstatico<T> {
      * @throws ExcepcionVector si el vector está lleno.
      */
     public void agregar(T dato) {
-        // Implementar.
+        if (tamanioFisico == tamanioLogico) {
+            throw new ExcepcionVector("El vector esta lleno");
+        }
+
+        this.datos[tamanioLogico] = dato;
+        this.tamanioLogico++;
     }
 
     /**
      * Agrega un dato al vector en el índice indicado.
-     * <p>
-     * Ejemplo:
-     * <pre>
-     * {@code
-     * >> [1, 3, 2, 7, 0]
-     * agregar(9, 2);
-     * >> [1, 3, 9, 2, 7, 0]
-     * }
-     * </pre>
      *
      * @param dato   Dato a agregar.
      * @param indice Índice en el que se inserta el dato.
-     *               No puede ser negativo.
-     *               No puede ser mayor que el tamaño del vector.
-     * @throws ExcepcionVector si el vector está lleno,
-     *                         o si el índice no es válido.
+     * @throws ExcepcionVector si el vector está lleno o el índice no es válido.
      */
     public void agregar(T dato, int indice) {
-        // Implementar.
+        if (tamanioLogico == tamanioFisico || indice < 0 || indice > tamanioLogico) {
+            throw new ExcepcionVector("El vector esta lleno o el indice es invalido");
+        }
+
+        for (int i = tamanioLogico - 1; i >= indice; i--) {
+            datos[i + 1] = datos[i];
+        }
+
+        datos[indice] = dato;
+        this.tamanioLogico++;
     }
 
     /**
@@ -69,79 +88,89 @@ public class VectorEstatico<T> {
      * @throws ExcepcionVector si el vector está vacío.
      */
     public T eliminar() {
-        // Implementar.
-        return (T) new Object();
+        if (tamanioLogico == 0) {
+            throw new ExcepcionVector("El vector esta vacio");
+        }
+
+        T eliminado = datos[tamanioLogico - 1];
+        datos[tamanioLogico - 1] = null;
+        this.tamanioLogico--;
+
+        return eliminado;
     }
 
     /**
      * Elimina el dato del vector en el índice indicado.
-     * <p>
-     * Ejemplo:
-     * <pre>
-     * {@code
-     * >> [1, 3, 2, 7, 0]
-     * eliminar(1);
-     * >> [1, 2, 7, 0]
-     * }
-     * </pre>
      *
      * @param indice Índice del dato a eliminar.
-     *               No puede ser negativo.
-     *               No puede ser mayor o igual que el tamaño del vector.
      * @return el dato eliminado.
-     * @throws ExcepcionVector si el vector está vacío,
-     *                         o si el índice no es válido.
+     * @throws ExcepcionVector si el vector está vacío o el índice no es válido.
      */
     public T eliminar(int indice) {
-        // Implementar.
-        return (T) new Object();
+        if (tamanioLogico == 0 || indice < 0 || indice >= tamanioLogico) {
+            throw new ExcepcionVector("El vector esta vacio o el indice es invalido");
+        }
+
+        T eliminado = datos[indice];
+
+        for (int i = indice; i < tamanioLogico - 1; i++) {
+            datos[i] = datos[i + 1];
+        }
+
+        datos[tamanioLogico - 1] = null;
+        this.tamanioLogico--;
+
+        return eliminado;
     }
 
     /**
      * Obtiene el dato del vector en el índice indicado.
      *
      * @param indice Índice del dato a obtener.
-     *               No puede ser negativo.
-     *               No puede ser mayor o igual que el tamaño del vector.
      * @return el dato en el índice indicado.
      * @throws ExcepcionVector si el índice no es válido.
      */
     public T dato(int indice) {
-        // Implementar.
-        return (T) new Object();
+        if (indice < 0 || indice >= tamanioLogico) {
+            throw new ExcepcionVector("El indice es invalido");
+        }
+
+        return datos[indice];
     }
 
     /**
-     * Modifica el dato del vector en el índice indicado
-     * por el dato indicado por parámetro.
+     * Modifica el dato del vector en el índice indicado.
      *
+     * @param dato   Nuevo dato.
      * @param indice Índice del dato a modificar.
-     *               No puede ser negativo.
-     *               No puede ser mayor o igual que el tamaño del vector.
      * @throws ExcepcionVector si el índice no es válido.
      */
     public void modificarDato(T dato, int indice) {
-        // Implementar.
+        if (indice < 0 || indice >= tamanioLogico) {
+            throw new ExcepcionVector("El indice es invalido");
+        }
+
+        datos[indice] = dato;
     }
 
     /**
-     * Obtiene el tamaño del vector.
+     * Obtiene el tamaño del vector (cantidad de elementos).
      *
-     * @return el tamaño del vector.
+     * @return el tamaño lógico del vector.
      */
     public int tamanio() {
-        // Implementar.
-        return 0;
+
+        return tamanioLogico;
     }
 
     /**
      * Obtiene el tamaño máximo de datos del vector.
      *
-     * @return el tamaño máximo del vector.
+     * @return el tamaño físico del vector.
      */
     public int tamanioMaximo() {
-        // Implementar.
-        return 0;
+
+        return tamanioFisico;
     }
 
     /**
@@ -150,7 +179,7 @@ public class VectorEstatico<T> {
      * @return true si el vector está vacío.
      */
     public boolean vacio() {
-        // Implementar.
-        return true;
+
+        return tamanioLogico == 0;
     }
 }

@@ -111,9 +111,9 @@ public class Lista<T> {
 
             anterior.cambiarSiguiente(nuevo);
             actual.cambiarAnterior(nuevo);
-        }
+            }
 
-        cantidadDatos++;
+            cantidadDatos++;
     }
 
     /**

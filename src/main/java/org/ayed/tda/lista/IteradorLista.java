@@ -39,7 +39,7 @@ class IteradorLista<T> implements Iterador<T> {
         }
 
         this.lista = lista;
-
+        
         if (indice == lista.tamanio()) {
             this.cursor = lista.ultimo;
             this.indice = lista.tamanio() - 1;
@@ -56,7 +56,7 @@ class IteradorLista<T> implements Iterador<T> {
 
     /**
      * Obtiene el dato del cursor.
-     *
+     * 
      * @return el dato.
      * @throws ExcepcionNoHayDato si la lista está vacía.
      */
@@ -71,7 +71,7 @@ class IteradorLista<T> implements Iterador<T> {
 
     /**
      * Evaluá si existe un nodo siguiente al cursor.
-     *
+     * 
      * @return true si hay un nodo siguiente.
      */
     @Override
@@ -96,19 +96,19 @@ class IteradorLista<T> implements Iterador<T> {
 
     /**
      * Evalúa si existe un nodo anterior al cursor.
-     *
+     * 
      * @return true si hay un nodo anterior.
      */
     @Override
     public boolean hayAnterior() {
-        return lista != null && !lista.vacio() &&
-                ((cursor == null && lista.ultimo != null) ||
-                        (cursor != null && cursor.obtenerAnterior() != null));
+        return lista != null && !lista.vacio() && 
+        ((cursor == null && lista.ultimo != null) ||
+        (cursor != null && cursor.obtenerAnterior() != null));
     }
 
     /**
      * Cambia al nodo anterior del cursor.
-     *
+     * 
      * @throws ExcepcionNoHayDato si la lista está vacía.
      *                            si no hay un elemento anterior al cursor.
      */
@@ -160,7 +160,7 @@ class IteradorLista<T> implements Iterador<T> {
             nuevo.cambiarAnterior(cursor);
             nuevo.cambiarSiguiente(siguiente);
             cursor.cambiarSiguiente(nuevo);
-
+            
             if (siguiente != null) {
                 siguiente.cambiarAnterior(nuevo);
             }
@@ -177,7 +177,7 @@ class IteradorLista<T> implements Iterador<T> {
 
     /**
      * Modifica el dato del cursor.
-     *
+     * 
      * @throws ExcepcionNoHayDato si la lista está vacía.
      *                            si el cursor está al final de la lista.
      */
@@ -195,7 +195,7 @@ class IteradorLista<T> implements Iterador<T> {
     }
 
     /** Elimina el dato del cursor.
-     *
+     * 
      * @return el dato eliminado.
      * @throws ExcepcionNoHayDato si el cursor no apunta a un dato válido.
      */
