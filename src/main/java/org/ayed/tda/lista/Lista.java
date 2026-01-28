@@ -3,8 +3,8 @@ package org.ayed.tda.lista;
 import org.ayed.tda.iterador.Iterador;
 
 public class Lista<T> {
-    Nodo<T> primero;
-    Nodo<T> ultimo;
+    org.ayed.tda.lista.Nodo<T> primero;
+    org.ayed.tda.lista.Nodo<T> ultimo;
     int cantidadDatos;
 
     /**
@@ -21,18 +21,18 @@ public class Lista<T> {
      *
      * @param lista Lista a copiar.
      *              No puede ser nula.
-     * @throws ExcepcionLista si la lista es nula.
+     * @throws org.ayed.tda.lista.ExcepcionLista si la lista es nula.
      */
     public Lista(Lista<T> lista) {
         if (lista == null) {
-            throw new ExcepcionLista("No se puede copiar una lista nula");
+            throw new org.ayed.tda.lista.ExcepcionLista("No se puede copiar una lista nula");
         }
 
         this.primero = null;
         this.ultimo = null;
         this.cantidadDatos = 0;
 
-        Nodo<T> actual = lista.primero;
+        org.ayed.tda.lista.Nodo<T> actual = lista.primero;
 
         while (actual != null) {
             this.agregar(actual.obtenerDato());
@@ -46,7 +46,7 @@ public class Lista<T> {
      * @param dato Dato a agregar.
      */
     public void agregar(T dato) {
-        Nodo<T> nuevo = new Nodo<T>(dato);
+        org.ayed.tda.lista.Nodo<T> nuevo = new org.ayed.tda.lista.Nodo<T>(dato);
 
         if (vacio()) {
             primero = ultimo = nuevo;
@@ -75,14 +75,14 @@ public class Lista<T> {
      * @param indice Índice en el que se inserta el dato.
      *               No puede ser negativo.
      *               No puede ser mayor que el tamaño de la lista.
-     * @throws ExcepcionLista si el índice no es válido.
+     * @throws org.ayed.tda.lista.ExcepcionLista si el índice no es válido.
      */
     public void agregar(T dato, int indice) {
         if (indice < 0 || indice > cantidadDatos) {
-            throw new ExcepcionLista("El índice no está dentro del rango permitido...");
+            throw new org.ayed.tda.lista.ExcepcionLista("El índice no está dentro del rango permitido...");
         }
 
-        Nodo<T> nuevo = new Nodo<T>(dato);
+        org.ayed.tda.lista.Nodo<T> nuevo = new org.ayed.tda.lista.Nodo<T>(dato);
 
         if (vacio()) {
             primero = ultimo = nuevo;
@@ -98,33 +98,33 @@ public class Lista<T> {
             ultimo = nuevo;
         }
         else {
-            Nodo<T> actual = primero;
+            org.ayed.tda.lista.Nodo<T> actual = primero;
 
             for (int i = 0; i < indice; i++) {
                 actual = actual.obtenerSiguiente();
             }
 
-            Nodo<T> anterior = actual.obtenerAnterior();
+            org.ayed.tda.lista.Nodo<T> anterior = actual.obtenerAnterior();
 
             nuevo.cambiarSiguiente(actual);
             nuevo.cambiarAnterior(anterior);
 
             anterior.cambiarSiguiente(nuevo);
             actual.cambiarAnterior(nuevo);
-            }
+        }
 
-            cantidadDatos++;
+        cantidadDatos++;
     }
 
     /**
      * Elimina el último dato de la lista
      *
      * @return el dato eliminado.
-     * @throws ExcepcionLista si la lista está vacía.
+     * @throws org.ayed.tda.lista.ExcepcionLista si la lista está vacía.
      */
     public T eliminar() {
         if (vacio()) {
-            throw new ExcepcionLista("La lista se encuentra vacía...");
+            throw new org.ayed.tda.lista.ExcepcionLista("La lista se encuentra vacía...");
         }
 
         T dato = ultimo.obtenerDato();
@@ -156,19 +156,19 @@ public class Lista<T> {
      *               No puede ser negativo.
      *               No puede ser mayor o igual que el tamaño de la lista.
      * @return el dato eliminado.
-     * @throws ExcepcionLista si la lista está vacía.
+     * @throws org.ayed.tda.lista.ExcepcionLista si la lista está vacía.
      *                        si el índice está fuera del rango permitido.
      */
     public T eliminar(int indice) {
         if (vacio()) {
-            throw new ExcepcionLista("La lista se encuentra vacía...");
+            throw new org.ayed.tda.lista.ExcepcionLista("La lista se encuentra vacía...");
         }
 
         if (indice < 0 || indice >= cantidadDatos) {
-            throw new ExcepcionLista("El índice no está dentro del rango permitido...");
+            throw new org.ayed.tda.lista.ExcepcionLista("El índice no está dentro del rango permitido...");
         }
 
-        Nodo<T> actual;
+        org.ayed.tda.lista.Nodo<T> actual;
 
         if (indice < cantidadDatos / 2) {
             actual = primero;
@@ -207,8 +207,8 @@ public class Lista<T> {
         }
 
         else {
-            Nodo<T> anterior = actual.obtenerAnterior();
-            Nodo<T> siguiente = actual.obtenerSiguiente();
+            org.ayed.tda.lista.Nodo<T> anterior = actual.obtenerAnterior();
+            org.ayed.tda.lista.Nodo<T> siguiente = actual.obtenerSiguiente();
 
             anterior.cambiarSiguiente(siguiente);
             siguiente.cambiarAnterior(anterior);
@@ -226,19 +226,19 @@ public class Lista<T> {
      *               No puede ser negativo.
      *               No puede ser mayor o igual que el tamaño de la lista.
      * @return el dato en el índice indicado.
-     * @throws ExcepcionLista si la lista está vacía.
+     * @throws org.ayed.tda.lista.ExcepcionLista si la lista está vacía.
      *                        si el índice no es válido
      */
     public T dato(int indice) {
         if (vacio()) {
-            throw new ExcepcionLista("La lista se encuentra vacía...");
+            throw new org.ayed.tda.lista.ExcepcionLista("La lista se encuentra vacía...");
         }
 
         if (indice < 0 || indice >= cantidadDatos) {
-            throw new ExcepcionLista("El índice no está dentro del rango permitido...");
+            throw new org.ayed.tda.lista.ExcepcionLista("El índice no está dentro del rango permitido...");
         }
 
-        Nodo<T> actual;
+        org.ayed.tda.lista.Nodo<T> actual;
 
         if (indice < cantidadDatos / 2) {
             actual = primero;
@@ -266,19 +266,19 @@ public class Lista<T> {
      * @param indice Índice del dato a modificar.
      *               No puede ser negativo.
      *               No puede ser mayor o igual que el tamaño de la lista.
-     * @throws ExcepcionLista si la lista está vacía.
+     * @throws org.ayed.tda.lista.ExcepcionLista si la lista está vacía.
      *                        si el índice no es válido
      */
     public void modificarDato(T dato, int indice) {
         if (vacio()) {
-            throw new ExcepcionLista("La lista se encuentra vacía...");
+            throw new org.ayed.tda.lista.ExcepcionLista("La lista se encuentra vacía...");
         }
 
         if (indice < 0 || indice >= cantidadDatos) {
-            throw new ExcepcionLista("El índice no está dentro del rango permitido...");
+            throw new org.ayed.tda.lista.ExcepcionLista("El índice no está dentro del rango permitido...");
         }
 
-        Nodo<T> actual;
+        org.ayed.tda.lista.Nodo<T> actual;
 
         if (indice < cantidadDatos / 2) {
             actual = primero;
@@ -325,7 +325,7 @@ public class Lista<T> {
      * @see Iterador
      */
     public Iterador<T> iterador() {
-        return new IteradorLista<>(this);
+        return new org.ayed.tda.lista.IteradorLista<>(this);
     }
 
     /**
@@ -340,6 +340,6 @@ public class Lista<T> {
      * @see Iterador
      */
     public Iterador<T> iterador(int indice) {
-        return new IteradorLista<>(this, indice);
+        return new org.ayed.tda.lista.IteradorLista<>(this, indice);
     }
 }

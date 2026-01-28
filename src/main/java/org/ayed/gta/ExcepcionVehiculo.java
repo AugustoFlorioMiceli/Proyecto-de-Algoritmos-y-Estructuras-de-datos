@@ -1,5 +1,7 @@
 package org.ayed.gta;
 
+import org.ayed.gta.Vehiculo;
+
 public class ExcepcionVehiculo extends RuntimeException {
     /**
      * Constructor de ExcepcionVehiculo.

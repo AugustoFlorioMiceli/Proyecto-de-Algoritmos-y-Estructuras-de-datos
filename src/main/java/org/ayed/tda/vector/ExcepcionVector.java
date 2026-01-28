@@ -1,5 +1,7 @@
 package org.ayed.tda.vector;
 
+import org.ayed.tda.vector.Vector;
+
 public class ExcepcionVector extends RuntimeException {
     /**
      * Constructor de ExcepcionVector.

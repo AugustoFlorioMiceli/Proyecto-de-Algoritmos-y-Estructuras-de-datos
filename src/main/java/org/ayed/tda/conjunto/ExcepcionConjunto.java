@@ -1,5 +1,7 @@
 package org.ayed.tda.conjunto;
 
+import org.ayed.tda.conjunto.Conjunto;
+
 public class ExcepcionConjunto extends RuntimeException {
     /**
      * Constructor de ExcepcionConjunto.

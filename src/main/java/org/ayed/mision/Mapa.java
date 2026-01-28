@@ -2,6 +2,8 @@ package org.ayed.mision;
 
 import org.ayed.gta.TipoVehiculo;
 import org.ayed.gta.Vehiculo;
+import org.ayed.mision.Gps;
+import org.ayed.mision.Temporizador;
 import org.ayed.tda.grafo.Grafo;
 import org.ayed.tda.lista.Lista;
 import org.ayed.tda.vector.Vector;
@@ -17,11 +19,11 @@ import java.util.Random;
 
 public class Mapa extends JPanel implements KeyListener
 {
-    Gps gps = new Gps();
+    org.ayed.mision.Gps gps = new Gps();
     Grafo<String> grafo;
     String[] vertices;
     int tiempo;
-    Temporizador reloj;
+    org.ayed.mision.Temporizador reloj;
     Vehiculo vehiculo;
     boolean recompensa;
     int[] posrecompensa;
@@ -48,9 +50,9 @@ public class Mapa extends JPanel implements KeyListener
     {
         recompensa = false;
         this.vehiculo = vehiculo;
-        reloj = new Temporizador(tiempojuego, 100.0/vehiculo.obtenerVelocidad() );
+        reloj = new Temporizador(tiempojuego, (float) 100 /vehiculo.obtenerVelocidad() );
         grafo = new Grafo<>();
-        vertices = new String[11 * 21];
+        vertices = new String[21 * 42];
         posrecompensa = new int[2];
         posdestino = new int[2];
         possalida = new int[2];
@@ -327,6 +329,11 @@ public class Mapa extends JPanel implements KeyListener
                g.drawRect(j * 50, i * 50, 50, 50 );
             }
         }
+        g.setColor(Color.black);
+        g.setFont(new Font("Arial", Font.BOLD, 30));
+        g.drawString("Tiempo: " + reloj.tiempo, 50, 28);
+        g.drawString("Gasolina: " + vehiculo.obtenerGasolinActual(), 50, 52);
+
     }
 
     @Override

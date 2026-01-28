@@ -2,10 +2,13 @@ package org.ayed.tda.lista;
 
 import org.ayed.tda.iterador.ExcepcionNoHayDato;
 import org.ayed.tda.iterador.Iterador;
+import org.ayed.tda.lista.ExcepcionLista;
+import org.ayed.tda.lista.Lista;
+import org.ayed.tda.lista.Nodo;
 
 class IteradorLista<T> implements Iterador<T> {
-    private Lista<T> lista;
-    private Nodo<T> cursor;
+    private org.ayed.tda.lista.Lista<T> lista;
+    private org.ayed.tda.lista.Nodo<T> cursor;
     private int indice;
 
     /**
@@ -13,7 +16,7 @@ class IteradorLista<T> implements Iterador<T> {
      *
      * @param lista Lista a iterar.
      */
-    IteradorLista(Lista<T> lista) {
+    IteradorLista(org.ayed.tda.lista.Lista<T> lista) {
         this.lista = lista;
         this.cursor = lista.primero;
         this.indice = 0;
@@ -26,12 +29,12 @@ class IteradorLista<T> implements Iterador<T> {
      * @param indice Índice inicial del iterador.
      *               No puede ser negativo.
      *               No puede ser mayor o igual que el tamaño de la lista.
-     * @throws ExcepcionLista si la lista está vacía.
+     * @throws org.ayed.tda.lista.ExcepcionLista si la lista está vacía.
      *                        si el índice no es válido.
      */
     IteradorLista(Lista<T> lista, int indice) {
         if (lista == null) {
-            throw new ExcepcionLista("No se puede iterar sobre una lista vacía...");
+            throw new org.ayed.tda.lista.ExcepcionLista("No se puede iterar sobre una lista vacía...");
         }
 
         if (indice < 0 || indice > lista.tamanio()) {
@@ -39,7 +42,7 @@ class IteradorLista<T> implements Iterador<T> {
         }
 
         this.lista = lista;
-        
+
         if (indice == lista.tamanio()) {
             this.cursor = lista.ultimo;
             this.indice = lista.tamanio() - 1;
@@ -56,7 +59,7 @@ class IteradorLista<T> implements Iterador<T> {
 
     /**
      * Obtiene el dato del cursor.
-     * 
+     *
      * @return el dato.
      * @throws ExcepcionNoHayDato si la lista está vacía.
      */
@@ -71,7 +74,7 @@ class IteradorLista<T> implements Iterador<T> {
 
     /**
      * Evaluá si existe un nodo siguiente al cursor.
-     * 
+     *
      * @return true si hay un nodo siguiente.
      */
     @Override
@@ -96,19 +99,19 @@ class IteradorLista<T> implements Iterador<T> {
 
     /**
      * Evalúa si existe un nodo anterior al cursor.
-     * 
+     *
      * @return true si hay un nodo anterior.
      */
     @Override
     public boolean hayAnterior() {
-        return lista != null && !lista.vacio() && 
-        ((cursor == null && lista.ultimo != null) ||
-        (cursor != null && cursor.obtenerAnterior() != null));
+        return lista != null && !lista.vacio() &&
+                ((cursor == null && lista.ultimo != null) ||
+                        (cursor != null && cursor.obtenerAnterior() != null));
     }
 
     /**
      * Cambia al nodo anterior del cursor.
-     * 
+     *
      * @throws ExcepcionNoHayDato si la lista está vacía.
      *                            si no hay un elemento anterior al cursor.
      */
@@ -133,7 +136,7 @@ class IteradorLista<T> implements Iterador<T> {
      */
     @Override
     public void agregar(T dato) {
-        Nodo <T> nuevo = new Nodo<T>(dato);
+        org.ayed.tda.lista.Nodo<T> nuevo = new org.ayed.tda.lista.Nodo<T>(dato);
 
         if (lista.vacio()) {
             lista.primero = lista.ultimo = nuevo;
@@ -155,12 +158,12 @@ class IteradorLista<T> implements Iterador<T> {
         //     indice = 0;
         // }
         else {
-            Nodo<T> siguiente = cursor.obtenerSiguiente();
+            org.ayed.tda.lista.Nodo<T> siguiente = cursor.obtenerSiguiente();
 
             nuevo.cambiarAnterior(cursor);
             nuevo.cambiarSiguiente(siguiente);
             cursor.cambiarSiguiente(nuevo);
-            
+
             if (siguiente != null) {
                 siguiente.cambiarAnterior(nuevo);
             }
@@ -177,7 +180,7 @@ class IteradorLista<T> implements Iterador<T> {
 
     /**
      * Modifica el dato del cursor.
-     * 
+     *
      * @throws ExcepcionNoHayDato si la lista está vacía.
      *                            si el cursor está al final de la lista.
      */
@@ -195,7 +198,7 @@ class IteradorLista<T> implements Iterador<T> {
     }
 
     /** Elimina el dato del cursor.
-     * 
+     *
      * @return el dato eliminado.
      * @throws ExcepcionNoHayDato si el cursor no apunta a un dato válido.
      */
@@ -206,8 +209,8 @@ class IteradorLista<T> implements Iterador<T> {
         }
 
         T datoEliminado = cursor.obtenerDato();
-        Nodo<T> anterior = cursor.obtenerAnterior();
-        Nodo<T> siguiente = cursor.obtenerSiguiente();
+        org.ayed.tda.lista.Nodo<T> anterior = cursor.obtenerAnterior();
+        org.ayed.tda.lista.Nodo<T> siguiente = cursor.obtenerSiguiente();
 
         if (anterior == null && siguiente == null) {
             lista.primero = lista.ultimo = null;

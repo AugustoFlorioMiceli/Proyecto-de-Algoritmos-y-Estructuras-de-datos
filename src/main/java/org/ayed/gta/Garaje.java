@@ -1,12 +1,15 @@
 package org.ayed.gta;
 
+import org.ayed.gta.ExcepcionGaraje;
+import org.ayed.gta.TipoVehiculo;
+import org.ayed.gta.Vehiculo;
 import org.ayed.tda.vector.Vector;
 import org.ayed.tda.lista.Cola;
 
 public class Garaje {
 
-    private Vector<Vehiculo> vehiculos;
-    private Cola<Vehiculo> zonaEspera;
+    private Vector<org.ayed.gta.Vehiculo> vehiculos;
+    private Cola<org.ayed.gta.Vehiculo> zonaEspera;
     private int cantidadOcupada;
     private int creditos;
     private int capacidadMaxima;
@@ -29,21 +32,22 @@ public class Garaje {
      * de lo contrario va a la zona de espera (cola)
      *
      * @param vehiculo El vehículo a agregar al garaje
-     * @throws ExcepcionGaraje Si el vehículo es null
+     * @throws org.ayed.gta.ExcepcionGaraje Si el vehículo es null
      */
-    public void agregarVehiculo(Vehiculo vehiculo) {
+    public void agregarVehiculo(org.ayed.gta.Vehiculo vehiculo) {
         if (vehiculo == null) {
-            throw new ExcepcionGaraje("El vehículo está vacío");
+            throw new org.ayed.gta.ExcepcionGaraje("El vehículo está vacío");
         }
 
         if (vehiculos.tamanio() < capacidadMaxima) {
             // Hay espacio disponible en el garaje
             vehiculos.agregar(vehiculo);
             cantidadOcupada++;
+            System.out.println("Vehiculo agregado al garaje correctamente.");
         } else {
             // Garaje lleno, agregar a zona de espera
             zonaEspera.agregar(vehiculo);
-            System.out.println("El garaje está lleno. El vehículo '" + vehiculo.getNombre() + "' fue agregado a la zona de espera.");
+            System.out.println("El garaje está lleno. El vehículo '" + vehiculo.obtenerNombre() + "' fue agregado a la zona de espera.");
         }
     }
 
@@ -52,21 +56,21 @@ public class Garaje {
      * Después de eliminar, intenta mover vehículos de la zona de espera al garaje.
      *
      * @param nombre El nombre del vehículo a eliminar
-     * @throws ExcepcionGaraje Si el nombre es null o si no existe un vehículo con ese nombre en el garaje
+     * @throws org.ayed.gta.ExcepcionGaraje Si el nombre es null o si no existe un vehículo con ese nombre en el garaje
      */
     public void eliminarVehiculo(String nombre) {
 
         if (nombre == null) {
-            throw new ExcepcionGaraje("El nombre está vacío");
+            throw new org.ayed.gta.ExcepcionGaraje("El nombre está vacío");
         }
 
         boolean encontrado = false;
         int i = 0;
 
         while (i < vehiculos.tamanio() && !encontrado) {
-            Vehiculo aux = vehiculos.dato(i);
+            org.ayed.gta.Vehiculo aux = vehiculos.dato(i);
 
-            if (nombre.equals(aux.getNombre())) {
+            if (nombre.equals(aux.obtenerNombre())) {
                 vehiculos.eliminar(i);
                 encontrado = true;
                 cantidadOcupada--;
@@ -76,7 +80,7 @@ public class Garaje {
         }
 
         if (!encontrado) {
-            throw new ExcepcionGaraje("El vehículo con nombre: '" + nombre + "' no existe");
+            throw new org.ayed.gta.ExcepcionGaraje("El vehículo con nombre: '" + nombre + "' no existe");
         }
 
         // Intentar mover vehículos de la zona de espera al garaje
@@ -87,11 +91,11 @@ public class Garaje {
      * Agrega créditos al garaje. Los créditos deben ser un valor positivo o cero.
      *
      * @param creditos La cantidad de créditos a agregar (debe ser >= 0)
-     * @throws ExcepcionGaraje Si se intenta agregar una cantidad negativa de créditos
+     * @throws org.ayed.gta.ExcepcionGaraje Si se intenta agregar una cantidad negativa de créditos
      */
     public void agregarCreditos(int creditos) {
         if (creditos < 0) {
-            throw new ExcepcionGaraje("No puedes agregar créditos negativos");
+            throw new org.ayed.gta.ExcepcionGaraje("No puedes agregar créditos negativos");
         }
         this.creditos += creditos;
     }
@@ -100,11 +104,11 @@ public class Garaje {
      * Mejora el garaje incrementando su capacidad máxima en 1.
      * Cuesta 50 créditos. Después de mejorar, intenta mover vehículos de la zona de espera al garaje.
      *
-     * @throws ExcepcionGaraje Si no hay suficientes créditos (mínimo 50)
+     * @throws org.ayed.gta.ExcepcionGaraje Si no hay suficientes créditos (mínimo 50)
      */
     public void mejorarGaraje() {
         if (creditos < 50) {
-            throw new ExcepcionGaraje("No tienes los créditos suficientes (50)");
+            throw new org.ayed.gta.ExcepcionGaraje("No tienes los créditos suficientes (50)");
         }
 
         creditos -= 50;
@@ -121,10 +125,10 @@ public class Garaje {
      */
     private void moverDeZonaEsperaAGaraje() {
         while (vehiculos.tamanio() < capacidadMaxima && !zonaEspera.vacio()) {
-            Vehiculo vehiculo = zonaEspera.eliminar();
+            org.ayed.gta.Vehiculo vehiculo = zonaEspera.eliminar();
             vehiculos.agregar(vehiculo);
             cantidadOcupada++;
-            System.out.println("El vehículo '" + vehiculo.getNombre() + "' fue movido de la zona de espera al garaje.");
+            System.out.println("El vehículo '" + vehiculo.obtenerNombre() + "' fue movido de la zona de espera al garaje.");
         }
     }
 
@@ -139,8 +143,8 @@ public class Garaje {
         int total = 0;
 
         for (int i = 0; i < vehiculos.tamanio(); i++) {
-            Vehiculo aux = vehiculos.dato(i);
-            total += aux.getPrecio();
+            org.ayed.gta.Vehiculo aux = vehiculos.dato(i);
+            total += aux.obtenerPrecio();
         }
 
         return total;
@@ -157,8 +161,8 @@ public class Garaje {
         int total = 0;
 
         for (int i = 0; i < vehiculos.tamanio(); i++) {
-            Vehiculo aux = vehiculos.dato(i);
-            total += aux.getCostoDiario();
+            org.ayed.gta.Vehiculo aux = vehiculos.dato(i);
+            total += aux.calcularMantenimiento();
         }
 
         return total;
@@ -175,7 +179,7 @@ public class Garaje {
         int costoTotal = 0;
 
         for (int i = 0; i < vehiculos.tamanio(); i++) {
-            Vehiculo aux = vehiculos.dato(i);
+            org.ayed.gta.Vehiculo aux = vehiculos.dato(i);
             costoTotal += aux.cargarTanqueLleno();
         }
 
@@ -197,7 +201,7 @@ public class Garaje {
      *
      * @return La cantidad de vehículos que ocupan actualmente el garaje
      */
-    public int getCantidadOcupada() {
+    public int obtenerCantidadOcupada() {
         return cantidadOcupada;
     }
 
@@ -207,7 +211,7 @@ public class Garaje {
      * @param indice La posición del vehículo en el garaje (basado en 0)
      * @return El vehículo ubicado en la posición indicada
      */
-    public Vehiculo getVehiculo(int indice) {
+    public org.ayed.gta.Vehiculo getVehiculo(int indice) {
         return vehiculos.dato(indice);
     }
 
@@ -216,7 +220,7 @@ public class Garaje {
      *
      * @return La cantidad máxima de vehículos que puede almacenar el garaje
      */
-    public int getCapacidadMaxima() {
+    public int obtenerCapacidadMaxima() {
         return capacidadMaxima;
     }
 
@@ -234,7 +238,7 @@ public class Garaje {
      *
      * @return La cantidad de vehículos esperando para entrar al garaje
      */
-    public int getCantidadEnEspera() {
+    public int obtenerCantidadEnEspera() {
         return zonaEspera.tamanio();
     }
 
@@ -264,5 +268,34 @@ public class Garaje {
      */
     public void setCreditos(int creditos) {
         this.creditos = creditos;
+    }
+
+    /**
+     * muestra por pantalla los vehiculos del garage y sus datos
+     */
+    public void mostrarVehiculos() {
+        if (vehiculos.tamanio() <= 0)
+            throw new org.ayed.gta.ExcepcionGaraje("garage vacio");
+        System.out.println("el garaje tiene:");
+        System.out.println("");
+        for (int i = 0; i < vehiculos.tamanio(); i++) {
+            vehiculos.dato(i).mostrarVehiculo();
+        }
+    }
+
+    public org.ayed.gta.Vehiculo seleccionarVehiculoCompatible(TipoVehiculo tipoRequerido) {
+
+        if (tipoRequerido == null) {
+            throw new org.ayed.gta.ExcepcionGaraje("El tipo requerido está vacío");
+        }
+
+        for (int i = 0; i < vehiculos.tamanio(); i++) {
+            Vehiculo v = vehiculos.dato(i);
+            if (v != null && tipoRequerido.equals(v.getTipo())) {
+            return v;
+            }
+        }
+
+        throw new ExcepcionGaraje("No existe vehículo compatible con el tipo: '" + tipoRequerido + "'");
     }
 }

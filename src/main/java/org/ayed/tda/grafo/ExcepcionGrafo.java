@@ -1,5 +1,7 @@
 package org.ayed.tda.grafo;
 
+import org.ayed.tda.grafo.Grafo;
+
 public class ExcepcionGrafo extends RuntimeException {
     /**
      * Constructor de ExcepcionGrafo.

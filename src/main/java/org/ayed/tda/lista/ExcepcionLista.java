@@ -1,5 +1,7 @@
 package org.ayed.tda.lista;
 
+import org.ayed.tda.lista.Lista;
+
 public class ExcepcionLista extends RuntimeException {
     /**
      * Constructor de ExcepcionLista.

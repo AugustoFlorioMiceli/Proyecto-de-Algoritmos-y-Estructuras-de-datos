@@ -1,7 +1,7 @@
 package org.ayed.tda.lista;
 
 public class Pila<T> {
-    private Nodo<T> ultimo;
+    private org.ayed.tda.lista.Nodo<T> ultimo;
     private int cantidadDatos;
 
     /**
@@ -17,18 +17,18 @@ public class Pila<T> {
      *
      * @param pila Pila a copiar.
      *             No puede ser nula.
-     * @throws ExcepcionLista si la pila es nula.
+     * @throws org.ayed.tda.lista.ExcepcionLista si la pila es nula.
      */
     public Pila(Pila<T> pila) {
         if (pila == null) {
-            throw new ExcepcionLista("No se puede copiar una pila nula...");
+            throw new org.ayed.tda.lista.ExcepcionLista("No se puede copiar una pila nula...");
         }
 
         this.ultimo = null;
         this.cantidadDatos = 0;
 
         Pila<T> auxiliar = new Pila<T>();
-        Nodo<T> actual = pila.ultimo;
+        org.ayed.tda.lista.Nodo<T> actual = pila.ultimo;
 
         while (actual != null) {
             auxiliar.agregar(actual.obtenerDato());
@@ -46,7 +46,7 @@ public class Pila<T> {
      * @param dato Dato a agregar.
      */
     public void agregar(T dato) {
-        Nodo<T> nuevo = new Nodo<T>(dato);
+        org.ayed.tda.lista.Nodo<T> nuevo = new org.ayed.tda.lista.Nodo<T>(dato);
 
         if (vacio()) {
             ultimo = nuevo;
@@ -62,11 +62,11 @@ public class Pila<T> {
      * Elimina el siguiente dato de la pila (LIFO).
      *
      * @return el siguiente dato de la pila.
-     * @throws ExcepcionLista si la pila está vacía.
+     * @throws org.ayed.tda.lista.ExcepcionLista si la pila está vacía.
      */
     public T eliminar() {
         if (vacio()) {
-            throw new ExcepcionLista("La pila está vacía, no hay elementos a eliminar...");
+            throw new org.ayed.tda.lista.ExcepcionLista("La pila está vacía, no hay elementos a eliminar...");
         }
 
         T dato = ultimo.obtenerDato();
@@ -80,7 +80,7 @@ public class Pila<T> {
      * Obtiene el siguiente dato de la pila (LIFO).
      *
      * @return el siguiente dato de la pila.
-     * @throws ExcepcionLista si la pila está vacía.
+     * @throws org.ayed.tda.lista.ExcepcionLista si la pila está vacía.
      */
     public T siguiente() {
         if (vacio()) {

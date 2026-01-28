@@ -1,5 +1,7 @@
 package org.ayed.tda.iterador;
 
+import org.ayed.tda.iterador.Iterador;
+
 public class ExcepcionNoHayDato extends RuntimeException {
     /**
      * Constructor de ExcepcionNoHayDato.

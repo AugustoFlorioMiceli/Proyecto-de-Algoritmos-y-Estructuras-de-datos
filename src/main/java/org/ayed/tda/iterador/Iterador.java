@@ -1,11 +1,14 @@
 package org.ayed.tda.iterador;
 
+import org.ayed.tda.iterador.ExcepcionNoHayDato;
+import org.ayed.tda.iterador.ExcepcionOperacionNoPermitida;
+
 public interface Iterador<T> {
     /**
      * Obtiene el dato actual del iterador.
      *
      * @return el dato actual.
-     * @throws ExcepcionNoHayDato si no hay dato a acceder
+     * @throws org.ayed.tda.iterador.ExcepcionNoHayDato si no hay dato a acceder
      *                            (si el iterador está al final).
      */
     T dato();
@@ -20,7 +23,7 @@ public interface Iterador<T> {
     /**
      * Avanza el iterador.
      *
-     * @throws ExcepcionNoHayDato si no hay dato siguiente.
+     * @throws org.ayed.tda.iterador.ExcepcionNoHayDato si no hay dato siguiente.
      */
     void siguiente();
 
@@ -34,7 +37,7 @@ public interface Iterador<T> {
     /**
      * Retrocede el iterador.
      *
-     * @throws ExcepcionNoHayDato si no hay dato anterior.
+     * @throws org.ayed.tda.iterador.ExcepcionNoHayDato si no hay dato anterior.
      */
     void anterior();
 
@@ -72,7 +75,7 @@ public interface Iterador<T> {
      * Modifica el dato actual del iterador
      * por el indicado por parámetro.
      *
-     * @throws ExcepcionNoHayDato si no hay dato a acceder
+     * @throws org.ayed.tda.iterador.ExcepcionNoHayDato si no hay dato a acceder
      *                            (si el iterador está al final).
      */
     void modificarDato(T dato);

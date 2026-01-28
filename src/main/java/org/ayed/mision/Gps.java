@@ -1,5 +1,6 @@
 package org.ayed.mision;
 
+import org.ayed.mision.Mapa;
 import org.ayed.tda.grafo.Grafo;
 import org.ayed.tda.lista.Lista;
 

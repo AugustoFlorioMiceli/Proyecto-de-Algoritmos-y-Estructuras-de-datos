@@ -1,8 +1,8 @@
 package org.ayed.tda.lista;
 
 public class Cola<T> {
-    private Nodo<T> primero;
-    private Nodo<T> ultimo;
+    private org.ayed.tda.lista.Nodo<T> primero;
+    private org.ayed.tda.lista.Nodo<T> ultimo;
     private int cantidadDatos;
 
     /**
@@ -20,13 +20,13 @@ public class Cola<T> {
      *
      * @param cola Cola a copiar.
      *             No puede ser nula.
-     * @throws ExcepcionLista si la cola es nula.
+     * @throws org.ayed.tda.lista.ExcepcionLista si la cola es nula.
      */
     public Cola(Cola<T> cola) {
 
 
         if (cola == null) {
-            throw new ExcepcionLista("La cola no puede ser nula");
+            throw new org.ayed.tda.lista.ExcepcionLista("La cola no puede ser nula");
         }
 
         this.primero = null;
@@ -38,7 +38,7 @@ public class Cola<T> {
         }
 
         // Copiar todos los elementos manteniendo el orden first in first out
-        Nodo<T> actual = cola.primero;
+        org.ayed.tda.lista.Nodo<T> actual = cola.primero;
         while (actual != null) {
             this.agregar(actual.dato);
             actual = actual.siguiente;
@@ -54,7 +54,7 @@ public class Cola<T> {
 
     public void agregar(T dato) {
 
-        Nodo<T> nuevoNodo = new Nodo<>(dato);
+        org.ayed.tda.lista.Nodo<T> nuevoNodo = new org.ayed.tda.lista.Nodo<>(dato);
 
         if (this.vacio()) {
             // Cola vacía: el nuevo nodo es tanto primero como último
@@ -74,12 +74,12 @@ public class Cola<T> {
      * Elimina el siguiente dato de la cola (FIFO).
      *
      * @return el siguiente dato de la cola.
-     * @throws ExcepcionLista si la cola está vacía.
+     * @throws org.ayed.tda.lista.ExcepcionLista si la cola está vacía.
      */
     public T eliminar() {
 
         if (this.vacio()) {
-            throw new ExcepcionLista("La cola está vacía");
+            throw new org.ayed.tda.lista.ExcepcionLista("La cola está vacía");
         }
 
         T dato = this.primero.dato;
@@ -103,7 +103,7 @@ public class Cola<T> {
      * Obtiene el siguiente dato de la cola (FIFO).
      *
      * @return el siguiente dato de la cola.
-     * @throws ExcepcionLista si la cola está vacía.
+     * @throws org.ayed.tda.lista.ExcepcionLista si la cola está vacía.
      */
     public T siguiente() {
         if (vacio()) {

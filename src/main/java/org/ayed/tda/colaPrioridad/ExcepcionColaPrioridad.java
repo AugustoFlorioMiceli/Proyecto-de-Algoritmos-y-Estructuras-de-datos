@@ -1,5 +1,7 @@
 package org.ayed.tda.colaPrioridad;
 
+import org.ayed.tda.colaPrioridad.ColaPrioridad;
+
 public class ExcepcionColaPrioridad extends RuntimeException {
     /**
      * Constructor de ExcepcionColaPrioridad.

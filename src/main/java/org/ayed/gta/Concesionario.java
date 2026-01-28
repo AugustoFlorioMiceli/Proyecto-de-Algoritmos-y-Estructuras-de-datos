@@ -1,6 +1,8 @@
 package org.ayed.gta;
 
 import org.ayed.archivos.Archivos;
+import org.ayed.gta.TipoVehiculo;
+import org.ayed.gta.Vehiculo;
 import org.ayed.tda.diccionario.Diccionario;
 import org.ayed.tda.lista.Lista;
 import org.ayed.tda.vector.Vector;
@@ -10,29 +12,28 @@ import java.util.Scanner;
 public class Concesionario
 {
     int dinero;
-    Lista<Vehiculo> vehiculos;
+    Lista<org.ayed.gta.Vehiculo> vehiculos;
 
-    public  Concesionario()
+    public Concesionario()
     {
         Archivos archivos = new Archivos();
         this.dinero = 0;
         vehiculos = new Lista<>();
-        archivos.cargarConcecionario(vehiculos);
-
+        archivos.cargarConcecionario(vehiculos, "Concecionario.csv");
     }
 
     /**
      * ciclo principal pide al usuario un auto
      * y busca las coincidencias
-     * si no ahi coicidencias devuelve null
+     * si no hay coincidencias devuelve null
      * @param sc
      * @return compra, compra = null si no se encontraron autos
      */
-    public Vehiculo cicloPrincipal(Scanner sc)
+    public org.ayed.gta.Vehiculo cicloPrincipal(Scanner sc)
     {
         boolean fin = false;
-        Vector<Vehiculo> opciones = menuConcesionarioPrincipal(sc);
-        Vehiculo compra = null;
+        Vector<org.ayed.gta.Vehiculo> opciones = menuConcesionarioPrincipal(sc);
+        org.ayed.gta.Vehiculo compra = null;
         if (opciones.vacio()) {
             System.out.println("No se encontraron vehiculos");
             fin = true;
@@ -55,27 +56,27 @@ public class Concesionario
      * @param sc
      * @return opciones
      */
-    public Vector<Vehiculo> menuConcesionarioPrincipal(Scanner sc)
+    public Vector<org.ayed.gta.Vehiculo> menuConcesionarioPrincipal(Scanner sc)
     {
-        System.out.println("que auto quiere comprar, escriba nombre o marca:");
+        System.out.println("Que auto quiere comprar? Escriba nombre o marca:");
         String auto = sc.nextLine();
-        Vector<Vehiculo> opciones = new Vector<>();
+        Vector<org.ayed.gta.Vehiculo> opciones = new Vector<>();
         buscarVehiculos(auto.toLowerCase(), opciones);
         return opciones;
     }
 
     /**
-     * Si ahi opciones que coinciden las muestra
-     * Y pide añ usurio que sellecione una
+     * Si hay opciones que coinciden las muestra
+     * Y pide al usuario que seleccione una
      * @param sc
      * @param opciones
      * @return auto comprado
      */
-    public Vehiculo menuConcesionarioCompra(Scanner sc, Vector<Vehiculo> opciones) {
-        System.out.println("nuestros autos que coinciden son:");
-        motrarOpciones(opciones);
-        Vehiculo compra;
-        System.out.println("cual auto desea comprar:");
+    public org.ayed.gta.Vehiculo menuConcesionarioCompra(Scanner sc, Vector<org.ayed.gta.Vehiculo> opciones) {
+        System.out.println("Nuestros autos que coinciden son:");
+        mostrarOpciones(opciones);
+        org.ayed.gta.Vehiculo compra;
+        System.out.println("Cual auto desea comprar?");
         int opcion = sc.nextInt();
         if (opcion - 1 < 0 || opcion - 1 >= opciones.tamanio()) compra = null;
         else compra = opciones.dato(opcion - 1);
@@ -86,46 +87,88 @@ public class Concesionario
      * Muestra al usuario los autos disponibles
      * @param opciones
      */
-    public void motrarOpciones(Vector<Vehiculo> opciones)
+    public void mostrarOpciones(Vector<org.ayed.gta.Vehiculo> opciones)
     {
         String nombre;
         int precio;
-        for(int i = 0; i < opciones.tamanio();i++)
+        TipoVehiculo tipo;
+        int velocidad;
+
+        for(int i = 0; i < opciones.tamanio(); i++)
         {
-            precio = opciones.dato(i).obtenerPrecio();
-            nombre = opciones.dato(i).obtenerNombre();
-            System.out.println((i + 1) + "." + nombre + " precio: " + precio);
+            org.ayed.gta.Vehiculo v = opciones.dato(i);
+            nombre = v.obtenerNombre();
+            precio = v.obtenerPrecio();
+            tipo = v.obtenerTipoVehiculo();
+            velocidad = v.obtenerVelocidad();
+
+            System.out.println((i + 1) + ". " + nombre +
+                    " | Tipo: " + tipo +
+                    " | Precio: $" + precio +
+                    " | Velocidad Max: " + velocidad + " km/h");
         }
     }
 
     /**
-     * Busca en los autos disponibles todas las coicidencias
+     * Busca en los autos disponibles todas las coincidencias
      * con el ingreso del usuario
      * @param auto
      * @param opciones
      */
-    public void buscarVehiculos(String auto, Vector<Vehiculo> opciones)
+    public void buscarVehiculos(String auto, Vector<org.ayed.gta.Vehiculo> opciones)
     {
-        Vehiculo vehiculo;
+        org.ayed.gta.Vehiculo vehiculo;
         String nombre;
-        boolean posvehiculo;
+        boolean posVehiculo;
         char letra1;
         char letra2;
+
         for(int i = 0; i < vehiculos.tamanio(); i++)
         {
             vehiculo = vehiculos.dato(i);
             nombre = vehiculo.obtenerNombre().toLowerCase();
-            posvehiculo = true;
-            for(int j = 0; j< nombre.length()&&j<auto.length()&&posvehiculo;j++)
+            posVehiculo = true;
+
+            for(int j = 0; j < nombre.length() && j < auto.length() && posVehiculo; j++)
             {
                 letra1 = nombre.charAt(j);
                 letra2 = auto.charAt(j);
-                if(letra1!=letra2)
+                if(letra1 != letra2)
                 {
-                    posvehiculo = false;
+                    posVehiculo = false;
                 }
             }
-            if(posvehiculo) opciones.agregar(vehiculo);
+
+            if(posVehiculo) opciones.agregar(vehiculo);
         }
+    }
+
+    /**
+     * Muestra todos los vehículos disponibles en el concesionario
+     */
+    public void mostrarInventarioCompleto()
+    {
+        System.out.println("\n=== INVENTARIO COMPLETO DEL CONCESIONARIO ===");
+        System.out.println("Total de vehículos: " + vehiculos.tamanio());
+        System.out.println("==============================================\n");
+
+        for(int i = 0; i < vehiculos.tamanio(); i++)
+        {
+            Vehiculo v = vehiculos.dato(i);
+            System.out.println((i + 1) + ". " + v.obtenerNombre() +
+                    " | Tipo: " + v.obtenerTipoVehiculo() +
+                    " | Precio: $" + v.obtenerPrecio() +
+                    " | Velocidad: " + v.obtenerVelocidad() + " km/h");
+        }
+        System.out.println();
+    }
+
+    /**
+     * Obtiene el total de vehículos en el concesionario
+     * @return cantidad de vehículos
+     */
+    public int getCantidadVehiculos()
+    {
+        return vehiculos.tamanio();
     }
 }

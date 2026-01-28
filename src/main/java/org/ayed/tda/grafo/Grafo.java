@@ -29,11 +29,11 @@ public class Grafo<T> {
      *
      * @param grafo Grafo a copiar.
      *              No puede ser nulo.
-     * @throws ExcepcionGrafo si el grafo es nulo.
+     * @throws org.ayed.tda.grafo.ExcepcionGrafo si el grafo es nulo.
      */
     public Grafo(Grafo<T> grafo) {
         if (grafo == null) {
-            throw new ExcepcionGrafo("El grafo no puede ser nulo.");
+            throw new org.ayed.tda.grafo.ExcepcionGrafo("El grafo no puede ser nulo.");
         }
         adyacencias = new HashMap<>();
         for (T vertice : grafo.adyacencias.keySet()) {
@@ -47,15 +47,15 @@ public class Grafo<T> {
      * @param vertice Vértice a agregar.
      *                No puede ser nulo.
      *                No puede existir previamente en el grafo.
-     * @throws ExcepcionGrafo si el vértice es nulo,
+     * @throws org.ayed.tda.grafo.ExcepcionGrafo si el vértice es nulo,
      *                        o si ya existía en el grafo.
      */
     public void agregarVertice(T vertice) {
         if (vertice == null) {
-            throw new ExcepcionGrafo("El vértice no puede ser nulo.");
+            throw new org.ayed.tda.grafo.ExcepcionGrafo("El vértice no puede ser nulo.");
         }
         if (adyacencias.containsKey(vertice)) {
-            throw new ExcepcionGrafo("El vértice ya existe.");
+            throw new org.ayed.tda.grafo.ExcepcionGrafo("El vértice ya existe.");
         }
         adyacencias.put(vertice, new HashMap<>());
     }
@@ -66,11 +66,11 @@ public class Grafo<T> {
      *
      * @param vertice Vértice a eliminar.
      *                Debe existir en el grafo.
-     * @throws ExcepcionGrafo si el vértice no existe en el grafo.
+     * @throws org.ayed.tda.grafo.ExcepcionGrafo si el vértice no existe en el grafo.
      */
     public void eliminarVertice(T vertice) {
         if (!adyacencias.containsKey(vertice)) {
-            throw new ExcepcionGrafo("El vértice no existe.");
+            throw new org.ayed.tda.grafo.ExcepcionGrafo("El vértice no existe.");
         }
         adyacencias.remove(vertice);
         for (Map<T, Integer> adyacente : adyacencias.values()) {
@@ -86,12 +86,12 @@ public class Grafo<T> {
      *                Debe existir en el grafo.
      * @param destino Vértice destino.
      *                Debe existir en el grafo.
-     * @throws ExcepcionGrafo si alguno de los dos vértices no
+     * @throws org.ayed.tda.grafo.ExcepcionGrafo si alguno de los dos vértices no
      *                        existe en el grafo.
      */
     public void agregarArista(T origen, T destino, int peso) {
         if (!adyacencias.containsKey(origen) || !adyacencias.containsKey(destino)) {
-            throw new ExcepcionGrafo("La arista no es válida.");
+            throw new org.ayed.tda.grafo.ExcepcionGrafo("La arista no es válida.");
         }
         obtenerAdyacentes(origen).put(destino, peso);
         obtenerAdyacentes(destino).put(origen, peso);
@@ -104,12 +104,12 @@ public class Grafo<T> {
      *                Debe existir en el grafo.
      * @param destino Vértice destino.
      *                Debe existir en el grafo.
-     * @throws ExcepcionGrafo si alguno de los dos vértices no
+     * @throws org.ayed.tda.grafo.ExcepcionGrafo si alguno de los dos vértices no
      *                        existe en el grafo.
      */
     public void eliminarArista(T origen, T destino) {
         if (!adyacencias.containsKey(origen) || !adyacencias.containsKey(destino)) {
-            throw new ExcepcionGrafo("La arista no es válida.");
+            throw new org.ayed.tda.grafo.ExcepcionGrafo("La arista no es válida.");
         }
         obtenerAdyacentes(origen).remove(destino);
         obtenerAdyacentes(destino).remove(origen);
@@ -122,16 +122,16 @@ public class Grafo<T> {
      *                Debe existir en el grafo.
      * @param destino Vértice destino.
      *                Debe existir en el grafo.
-     * @throws ExcepcionGrafo si alguno de los dos vértices no
+     * @throws org.ayed.tda.grafo.ExcepcionGrafo si alguno de los dos vértices no
      *                        existe en el grafo, o si la arista
      *                        no existe en el grafo.
      */
     public int obtenerArista(T origen, T destino) {
         if (!adyacencias.containsKey(origen) || !adyacencias.containsKey(destino)) {
-            throw new ExcepcionGrafo("La arista no es válida.");
+            throw new org.ayed.tda.grafo.ExcepcionGrafo("La arista no es válida.");
         }
         if (!obtenerAdyacentes(origen).containsKey(destino)) {
-            throw new ExcepcionGrafo("La arista no existe.");
+            throw new org.ayed.tda.grafo.ExcepcionGrafo("La arista no existe.");
         }
         return obtenerAdyacentes(origen).get(destino);
     }
@@ -141,7 +141,7 @@ public class Grafo<T> {
      *
      * @param vertice Vértice a obtener.
      *                Debe existir en el grafo.
-     * @throws ExcepcionGrafo si el vértice no existe en el grafo.
+     * @throws org.ayed.tda.grafo.ExcepcionGrafo si el vértice no existe en el grafo.
      */
     public Map<T, Integer> obtenerAdyacentes(T vertice) {
         if (!adyacencias.containsKey(vertice)) {

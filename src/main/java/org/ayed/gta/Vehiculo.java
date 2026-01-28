@@ -1,23 +1,29 @@
 package org.ayed.gta;
 
+import org.ayed.gta.Exotico;
+import org.ayed.gta.TipoVehiculo;
+
 import java.io.FileWriter;
 import java.io.IOException;
 
 public class Vehiculo {
+
     private final int COSTO_RUEDA_AUTO = 50;
     private final int CANTIDAD_RUEDAS_AUTO = 4;
     private final int COSTO_RUEDA_MOTO = 30;
     private final int CANTIDAD_RUEDAS_MOTO = 2;
     private final int COSTO_LITRO = 1;
+
     public String nombre;
-    public TipoVehiculo tipo;
+    public org.ayed.gta.TipoVehiculo tipo;
     public int precio;
     public int capacidadGasolina;
     private int gasolinaactual;
     private double kilometraje;
     private int velocidadmaxima;
 
-    public Vehiculo(String nombre, TipoVehiculo tipo, int precio, int capacidadGasolina, int velocidadmaxima) {
+    public Vehiculo(String nombre, org.ayed.gta.TipoVehiculo tipo, int precio, int capacidadGasolina, int velocidadmaxima) {
+
         if (precio <= 0)
             throw new IllegalArgumentException("precio invalido");
         if (capacidadGasolina <= 0)
@@ -38,12 +44,26 @@ public class Vehiculo {
      * @return mantenimiento
      */
     public int calcularMantenimiento() {
-        int mantenimiento;
-        if (this.tipo == TipoVehiculo.AUTO) {
+        int mantenimiento = 0;
+
+        if (this.tipo == org.ayed.gta.TipoVehiculo.AUTO) {
             mantenimiento = COSTO_RUEDA_AUTO * CANTIDAD_RUEDAS_AUTO + COSTO_LITRO * this.capacidadGasolina;
-        } else {
+        } else if (this.tipo == org.ayed.gta.TipoVehiculo.MOTO) {
             mantenimiento = COSTO_RUEDA_MOTO * CANTIDAD_RUEDAS_MOTO + COSTO_LITRO * this.capacidadGasolina;
+
+        } else if (this.tipo == org.ayed.gta.TipoVehiculo.EXOTICO) {
+
+            // Para exóticos calculamos el costo por ruedas según la serie 10 + 20 + ... + 10*n
+            int ruedas = 4; // valor por defecto si no es instancia de Exotico
+            if (this instanceof org.ayed.gta.Exotico) {
+                ruedas = ((Exotico) this).getCantidadRuedas();
+            }
+            int costoPorPaso = 10;
+            int costoRuedas = costoPorPaso * (ruedas * (ruedas + 1) / 2);
+            mantenimiento = costoRuedas + COSTO_LITRO * this.capacidadGasolina;
+
         }
+
         return mantenimiento;
     }
 
@@ -63,7 +83,7 @@ public class Vehiculo {
     public void guardarVehiculo(FileWriter partida) {
         try {
             int ruedas = 4;
-            if (tipo == TipoVehiculo.MOTO) {
+            if (tipo == org.ayed.gta.TipoVehiculo.MOTO) {
                 ruedas = 2;
             }
             partida.write(nombre + "," + precio + "," + tipo + "," + ruedas + "," + capacidadGasolina + "\n");
@@ -79,7 +99,7 @@ public class Vehiculo {
 
     public int obtenerVelocidad() { return this.velocidadmaxima; }
 
-    public TipoVehiculo obtenerTipoVehiculo() { return this.tipo; }
+    public org.ayed.gta.TipoVehiculo obtenerTipoVehiculo() { return this.tipo; }
 
     /**
      * @returnel precio del vehiculo
@@ -93,5 +113,15 @@ public class Vehiculo {
      */
     public String obtenerNombre() {
         return this.nombre;
+    }
+
+    public int cargarTanqueLleno() {
+        int litrosFaltantes = Math.max(0, this.capacidadGasolina - this.gasolinaactual);
+        this.gasolinaactual = this.capacidadGasolina;
+        return litrosFaltantes * COSTO_LITRO;
+    }
+
+    public TipoVehiculo getTipo() {
+        return this.tipo;
     }
 }

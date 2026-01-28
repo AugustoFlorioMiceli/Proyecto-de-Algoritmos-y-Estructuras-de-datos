@@ -10,11 +10,11 @@ public class Conjunto<T> {
      *
      * @param tamanio Cantidad de datos a guardar.
      *                Debe ser positivo.
-     * @throws ExcepcionConjunto si el tamaño no es válido.
+     * @throws org.ayed.tda.conjunto.ExcepcionConjunto si el tamaño no es válido.
      */
     public Conjunto(int tamanio) {
         if (tamanio < 0) {
-            throw new ExcepcionConjunto("El tamaño no es válido.");
+            throw new org.ayed.tda.conjunto.ExcepcionConjunto("El tamaño no es válido.");
         }
         datos = new Diccionario<>(tamanio);
     }

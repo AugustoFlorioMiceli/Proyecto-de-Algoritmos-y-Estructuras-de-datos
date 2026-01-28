@@ -91,16 +91,16 @@ public class Diccionario<C, V> {
      *                      Debe ser positivo.
      * @param factorDeCarga Factor de carga a utilizar.
      *                      Debe estar entre 0 y 1.
-     * @throws ExcepcionDiccionario si el tamaño o el factor
+     * @throws org.ayed.tda.diccionario.ExcepcionDiccionario si el tamaño o el factor
      *                              de carga no es válido.
      */
     public Diccionario(int tamanio, double factorDeCarga) {
 
         if (tamanio <= 0) {
-            throw new ExcepcionDiccionario("El tamaño debe ser positivo");
+            throw new org.ayed.tda.diccionario.ExcepcionDiccionario("El tamaño debe ser positivo");
         }
         if (factorDeCarga <= 0 || factorDeCarga > 1) {
-            throw new ExcepcionDiccionario("El factor de carga debe estar entre 0 y 1");
+            throw new org.ayed.tda.diccionario.ExcepcionDiccionario("El factor de carga debe estar entre 0 y 1");
         }
 
         this.factorDeCarga = factorDeCarga;
@@ -122,7 +122,7 @@ public class Diccionario<C, V> {
      *
      * @param tamanio Cantidad de datos a guardar.
      *                Debe ser positivo.
-     * @throws ExcepcionDiccionario si el tamaño no es válido.
+     * @throws org.ayed.tda.diccionario.ExcepcionDiccionario si el tamaño no es válido.
      */
     public Diccionario(int tamanio) {
         this(tamanio, FACTOR_DEFAULT);

@@ -1,5 +1,7 @@
 package org.ayed.tda.diccionario;
 
+import org.ayed.tda.diccionario.Diccionario;
+
 public class ExcepcionDiccionario extends RuntimeException {
     /**
      * Constructor de ExcepcionDiccionario.
