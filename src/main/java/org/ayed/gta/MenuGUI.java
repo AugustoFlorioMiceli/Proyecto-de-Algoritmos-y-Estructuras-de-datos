@@ -4,18 +4,16 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.io.FileWriter;
+import java.io.File;
 
-import org.ayed.gta.Concesionario;
-import org.ayed.gta.ExcepcionGaraje;
-import org.ayed.gta.Garaje;
-import org.ayed.gta.Jugador;
-import org.ayed.gta.Vehiculo;
 import org.ayed.mision.Bonus;
 import org.ayed.mision.MenuMisionGUI;
 import org.ayed.tda.lista.Lista;
 import org.ayed.tda.vector.Vector;
 import org.ayed.mision.Mision;
 import org.ayed.mision.Juego;
+
+import java.util.Objects;
 import java.util.Scanner;
 
 public class MenuGUI extends JFrame {
@@ -27,11 +25,21 @@ public class MenuGUI extends JFrame {
     private Lista<Mision> misiones;
     private Scanner input = new Scanner(System.in);
     
-    // Componentes visuales
+
+
+
     private JLabel lblBienvenida;
     private JLabel lblDinero;
     private JPanel panelPrincipal;
 
+    /**
+     * Contructor de MenuGUI
+     * @param jugador
+     * @param garaje
+     * @param concesionario
+     * @param misiones
+     * @param bonus
+     */
     public MenuGUI(Jugador jugador, Garaje garaje, Concesionario concesionario, Lista<Mision> misiones, Bonus bonus) {
         this.jugador = jugador;
         this.garaje = garaje;
@@ -43,6 +51,9 @@ public class MenuGUI extends JFrame {
         mostrarMenuPrincipal();
     }
 
+    /**
+     * incia la vemtana donde se vera el menu
+     */
     private void inicializarVentana() {
         setTitle("GTA - Menú Principal");
         setSize(600, 500);
@@ -57,6 +68,9 @@ public class MenuGUI extends JFrame {
         add(panelPrincipal);
     }
 
+    /**
+     * Muestra el menu principal del juego
+     */
     private void mostrarMenuPrincipal() {
         panelPrincipal.removeAll();
         
@@ -70,6 +84,10 @@ public class MenuGUI extends JFrame {
         panelPrincipal.repaint();
     }
 
+    /**
+     * crea el panel superior del manu
+     * @return el paneñ
+     */
     private JPanel crearPanelSuperior() {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
@@ -93,6 +111,10 @@ public class MenuGUI extends JFrame {
         return panel;
     }
 
+    /**
+     * cre el panel de opciones del manu principal
+     * @return panel de opciones
+     */
     private JPanel crearPanelBotones() {
         JPanel panel = new JPanel();
         panel.setLayout(new GridBagLayout());
@@ -105,21 +127,30 @@ public class MenuGUI extends JFrame {
         JButton btnConcesionario = crearBoton("Concesionario", new Color(33, 150, 243));
         JButton btnGaraje = crearBoton("Garaje", new Color(156, 39, 176));
         JButton btnMisiones = crearBoton("Misiones", new Color(255, 152, 0));
+        JButton btnCargar = crearBoton("Cargar Partida", new Color(76, 175, 80));
         JButton btnGuardar = crearBoton("Guardar y Salir", new Color(244, 67, 54));
         
         btnConcesionario.addActionListener(e -> abrirMenuConcesionario());
         btnGaraje.addActionListener(e -> abrirMenuGaraje());
         btnMisiones.addActionListener(e -> iniciarMisiones());
+        btnCargar.addActionListener(e -> cargarPartida());
         btnGuardar.addActionListener(e -> guardarYSalir());
         
         panel.add(btnConcesionario, gbc);
         panel.add(btnGaraje, gbc);
         panel.add(btnMisiones, gbc);
+        panel.add(btnCargar, gbc);
         panel.add(btnGuardar, gbc);
         
         return panel;
     }
 
+    /**
+     * Crea un boton con el color y texto pasados por parametro
+     * @param texto
+     * @param color
+     * @return el boton
+     */
     private JButton crearBoton(String texto, Color color) {
         JButton boton = new JButton(texto);
         boton.setFont(new Font("Arial", Font.BOLD, 16));
@@ -142,12 +173,20 @@ public class MenuGUI extends JFrame {
         return boton;
     }
 
+
+
     // ==================== CONCESIONARIO ====================
-    
+
+    /**
+     * abre el menu de busqueda del concesionario
+     */
     private void abrirMenuConcesionario() {
         abrirBuscadorInteractivo();
     }
-    
+
+    /**
+     * Crea el menu de busqueda de vehiculos del concesionario
+     */
     private void abrirBuscadorInteractivo() {
         JDialog dialogoBuscador = new JDialog(this, "Buscar Vehículo", true);
         dialogoBuscador.setSize(700, 500);
@@ -155,7 +194,6 @@ public class MenuGUI extends JFrame {
         dialogoBuscador.setLayout(new BorderLayout(10, 10));
         dialogoBuscador.getContentPane().setBackground(new Color(45, 45, 48));
         
-        // Panel superior con el campo de búsqueda
         JPanel panelBusqueda = new JPanel(new BorderLayout(10, 10));
         panelBusqueda.setBackground(new Color(30, 30, 32));
         panelBusqueda.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
@@ -178,7 +216,8 @@ public class MenuGUI extends JFrame {
         panelBusqueda.add(lblTitulo, BorderLayout.NORTH);
         panelBusqueda.add(txtBusqueda, BorderLayout.CENTER);
         
-        // Tabla para mostrar resultados
+
+
         String[] columnas = {"Nombre", "Tipo", "Precio", "Velocidad"};
         DefaultTableModel modelo = new DefaultTableModel(columnas, 0) {
             @Override
@@ -236,10 +275,8 @@ public class MenuGUI extends JFrame {
         panelBotones.add(btnComprar);
         panelBotones.add(btnCancelar);
         
-        // Vector para almacenar resultados actuales
         final Vector<org.ayed.gta.Vehiculo> resultadosActuales = new Vector<>();
         
-        // Listener para búsqueda en tiempo real
         txtBusqueda.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
             public void changedUpdate(javax.swing.event.DocumentEvent e) {
                 actualizarResultados();
@@ -254,9 +291,8 @@ public class MenuGUI extends JFrame {
             private void actualizarResultados() {
                 String busqueda = txtBusqueda.getText().toLowerCase().trim();
                 
-                // Limpiar tabla
                 modelo.setRowCount(0);
-                resultadosActuales.vacio();
+                resultadosActuales.vaciar();
                 
                 if (busqueda.isEmpty()) {
                     lblInfo.setText("Escribe para buscar...");
@@ -265,7 +301,6 @@ public class MenuGUI extends JFrame {
                     return;
                 }
                 
-                // Buscar vehículos
                 Vector<org.ayed.gta.Vehiculo> opciones = new Vector<>();
                 buscarVehiculos(busqueda, opciones);
                 
@@ -277,7 +312,6 @@ public class MenuGUI extends JFrame {
                     lblInfo.setText(opciones.tamanio() + " vehículo(s) encontrado(s)");
                     lblInfo.setForeground(new Color(76, 175, 80));
                     
-                    // Agregar resultados a la tabla
                     for (int i = 0; i < opciones.tamanio(); i++) {
                         org.ayed.gta.Vehiculo v = opciones.dato(i);
                         resultadosActuales.agregar(v);
@@ -294,7 +328,6 @@ public class MenuGUI extends JFrame {
             }
         });
         
-        // Acción del botón comprar
         btnComprar.addActionListener(e -> {
             int filaSeleccionada = tablaResultados.getSelectedRow();
             if (filaSeleccionada == -1) {
@@ -335,7 +368,6 @@ public class MenuGUI extends JFrame {
         
         btnCancelar.addActionListener(e -> dialogoBuscador.dispose());
         
-        // Agregar componentes al diálogo
         dialogoBuscador.add(panelBusqueda, BorderLayout.NORTH);
         dialogoBuscador.add(scrollResultados, BorderLayout.CENTER);
         
@@ -345,7 +377,6 @@ public class MenuGUI extends JFrame {
         panelInferior.add(panelBotones, BorderLayout.CENTER);
         dialogoBuscador.add(panelInferior, BorderLayout.SOUTH);
         
-        // Hacer focus en el campo de búsqueda al abrir
         dialogoBuscador.addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowOpened(java.awt.event.WindowEvent e) {
                 txtBusqueda.requestFocus();
@@ -354,16 +385,23 @@ public class MenuGUI extends JFrame {
         
         dialogoBuscador.setVisible(true);
     }
-    
+
+    /**
+     * Busca el vehículo ingresado por el buscador en el concesionario
+     * @param auto
+     * @param opciones
+     */
     private void buscarVehiculos(String auto, Vector<org.ayed.gta.Vehiculo> opciones) {
-        // Usar el método público del concesionario
         concesionario.buscarVehiculos(auto, opciones);
     }
     
 
 
     // ==================== GARAJE ====================
-    
+
+    /**
+     * Abre el menu del garaje
+     */
     private void abrirMenuGaraje() {
         JDialog dialogoGaraje = new JDialog(this, "Garaje", true);
         dialogoGaraje.setSize(500, 600);
@@ -379,6 +417,7 @@ public class MenuGUI extends JFrame {
         JButton btnMejorar = crearBotonGaraje("Mejorar garaje");
         JButton btnValor = crearBotonGaraje("Ver valor total");
         JButton btnMantenimiento = crearBotonGaraje("Ver costo mantenimiento");
+        JButton btnNafta = crearBotonGaraje("Cargar nafta de un vehiculo");
         JButton btnCargar = crearBotonGaraje("Cargar todos los tanques");
         JButton btnEspera = crearBotonGaraje("Agregar créditos");
         JButton btnVolver = crearBotonGaraje("Volver");
@@ -388,6 +427,7 @@ public class MenuGUI extends JFrame {
         btnMejorar.addActionListener(e -> mejorarGaraje());
         btnValor.addActionListener(e -> verValorTotal());
         btnMantenimiento.addActionListener(e -> verMantenimiento());
+        btnNafta.addActionListener(e -> cargarNaftaIndividual());
         btnCargar.addActionListener(e -> { cargarTodosLosTanques(); actualizarDinero(); });
         btnEspera.addActionListener(e -> agregarCreditos());
         btnVolver.addActionListener(e -> dialogoGaraje.dispose());
@@ -397,6 +437,7 @@ public class MenuGUI extends JFrame {
         panel.add(btnMejorar);
         panel.add(btnValor);
         panel.add(btnMantenimiento);
+        panel.add(btnNafta);
         panel.add(btnCargar);
         panel.add(btnEspera);
         panel.add(btnVolver);
@@ -405,6 +446,11 @@ public class MenuGUI extends JFrame {
         dialogoGaraje.setVisible(true);
     }
 
+    /**
+     * Crea un boton para el menu del garaje
+     * @param texto
+     * @return
+     */
     private JButton crearBotonGaraje(String texto) {
         JButton boton = new JButton(texto);
         boton.setFont(new Font("Arial", Font.PLAIN, 14));
@@ -415,6 +461,9 @@ public class MenuGUI extends JFrame {
         return boton;
     }
 
+    /**
+     * Muestra los vehiculos del jugador y su informacion
+     */
     private void mostrarVehiculosGarajeGUI() {
         try {
             if (garaje.vacio()) {
@@ -437,7 +486,7 @@ public class MenuGUI extends JFrame {
             panelInfo.add(lblInfo);
             
             // Crear tabla
-            String[] columnas = {"Nombre", "Tipo", "Precio", "Velocidad", "Gasolina"};
+            String[] columnas = {"Nombre", "Tipo", "Precio", "Velocidad", "Gasolina", "Kilometraje"};
             DefaultTableModel modelo = new DefaultTableModel(columnas, 0) {
                 @Override
                 public boolean isCellEditable(int row, int column) {
@@ -452,7 +501,8 @@ public class MenuGUI extends JFrame {
                     v.obtenerTipoVehiculo(),
                     "$" + v.obtenerPrecio(),
                     v.obtenerVelocidad() + " km/h",
-                    v.obtenerGasolinActual() + "/" + v.capacidadGasolina + "L"
+                    v.obtenerGasolinaActual() + "/" + v.capacidadGasolina + "L",
+                    v.obtenerKilometrajeInt() + " km"
                 };
                 modelo.addRow(fila);
             }
@@ -466,7 +516,7 @@ public class MenuGUI extends JFrame {
             
             JButton btnCerrar = new JButton("Cerrar");
             btnCerrar.setBackground(new Color(66, 66, 70));
-            btnCerrar.setForeground(Color.WHITE);
+            btnCerrar.setForeground(Color.BLACK);
             btnCerrar.addActionListener(e -> dialogo.dispose());
             
             JPanel panelBoton = new JPanel();
@@ -482,6 +532,9 @@ public class MenuGUI extends JFrame {
         }
     }
 
+    /**
+     * menu de busqueda para eliminar un vehiculo de tu garaje
+     */
     private void eliminarVehiculoGaraje() {
         String nombre = JOptionPane.showInputDialog(this, "Ingrese el nombre del vehículo a eliminar:");
         if (nombre != null && !nombre.trim().isEmpty()) {
@@ -494,6 +547,9 @@ public class MenuGUI extends JFrame {
         }
     }
 
+    /**
+     * muestra el mensaje para mejorar o no el garaje
+     */
     private void mejorarGaraje() {
         try {
             int creditosActuales = garaje.getCreditos();
@@ -513,16 +569,25 @@ public class MenuGUI extends JFrame {
         }
     }
 
+    /**
+     * Puedes ver el valor total deñ garaje
+     */
     private void verValorTotal() {
         int total = garaje.obtenerValorTotal();
         JOptionPane.showMessageDialog(this, "Valor total del garaje: $" + total, "Valor Total", JOptionPane.INFORMATION_MESSAGE);
     }
 
+    /**
+     * te permite ver el costo de mantenimiento
+     */
     private void verMantenimiento() {
         int costo = garaje.obtenerCostoMantenimiento();
         JOptionPane.showMessageDialog(this, "Costo de mantenimiento diario: $" + costo, "Mantenimiento", JOptionPane.INFORMATION_MESSAGE);
     }
 
+    /**
+     * Si el jugador tiene suficiente plata, carga todos los tanques del garaje
+     */
     private void cargarTodosLosTanques() {
         try {
             int litros = garaje.cargarGasolinaMasiva();
@@ -539,6 +604,134 @@ public class MenuGUI extends JFrame {
         }
     }
 
+    /**
+     * permite cargar nafta a un vehiculo especifico
+     */
+    private void cargarNaftaIndividual(){
+        // 1. VALIDACIÓN INICIAL
+        if (garaje.vacio()) {
+            JOptionPane.showMessageDialog(this, "No tienes vehículos en el garaje.", "Garaje Vacío", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // 2. SELECCIÓN DE VEHÍCULO
+        // Utilizamos JComboBox para listar vehículos visualmente y que el usuario pueda elegir de su garaje
+        JComboBox<String> comboVehiculos = new JComboBox<>();
+
+        Vector<Vehiculo> misAutos = garaje.obtenerVectorVehiculos();
+
+        for (int i = 0; i < misAutos.tamanio(); i++) {
+            org.ayed.gta.Vehiculo v = misAutos.dato(i);
+
+            String info = v.obtenerNombre() + " (" + v.obtenerGasolinaActual() + "/" + v.obtenerGasolinaMaxima() + " L)";
+            comboVehiculos.addItem(info);
+        }
+
+        int seleccion = JOptionPane.showConfirmDialog(
+                this,
+                comboVehiculos,
+                "Selecciona el vehículo a cargar",
+                JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.QUESTION_MESSAGE
+        );
+
+        if (seleccion != JOptionPane.OK_OPTION)
+            return; // Si cancela, salimos
+
+
+        org.ayed.gta.Vehiculo autoSeleccionado = misAutos.dato(comboVehiculos.getSelectedIndex());
+
+        // 3. VERIFICAR ESPACIO EN TANQUE
+        int combustibleActual = autoSeleccionado.obtenerGasolinaActual();
+        int capacidadMaxima = autoSeleccionado.obtenerGasolinaMaxima();
+        int espacioDisponible = capacidadMaxima - combustibleActual;
+
+        if (espacioDisponible <= 0) {
+            JOptionPane.showMessageDialog(this, "El tanque de este vehículo ya está lleno.", "Tanque Lleno", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        // 4. ELEGIR MODO DE CARGA
+        String[] opciones = {"Llenar Tanque", "Cargar Cantidad Específica", "Cancelar"};
+        int opcionCarga = JOptionPane.showOptionDialog(
+                this,
+                "El vehículo tiene " + combustibleActual + "L.\nCapacidad: " + capacidadMaxima + "L.\n\n¿Qué deseas hacer?",
+                "Estación de Servicio",
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                opciones,
+                opciones[0]
+        );
+
+        final int PRECIO_POR_LITRO = 1;
+
+        int litrosACargar = 0;
+        int costoTotal = 0;
+
+        // --- OPCIÓN A: LLENAR TANQUE ---
+        if (opcionCarga == 0) {
+            litrosACargar = espacioDisponible;
+            costoTotal = litrosACargar * PRECIO_POR_LITRO;
+        }
+
+        // --- OPCIÓN B: CANTIDAD ESPECÍFICA ---
+        else if (opcionCarga == 1) {
+            String input = JOptionPane.showInputDialog(this,
+                    "¿Cuántos litros deseas cargar?\n(Espacio disponible: " + espacioDisponible + "L)\nPrecio: $" + PRECIO_POR_LITRO + "/L");
+
+            if (input == null) return; // Canceló
+
+            try {
+                litrosACargar = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this, "Número inválido.", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            // Validaciones de lógica
+            if (litrosACargar <= 0) {
+                JOptionPane.showMessageDialog(this, "Debes cargar al menos 1 litro.", "Error", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            if (litrosACargar > espacioDisponible) {
+                litrosACargar = espacioDisponible; // Lo limitamos al máximo posible
+                JOptionPane.showMessageDialog(this, "Solo caben " + espacioDisponible + " litros. Se ajustará la carga.", "Tanque limitado", JOptionPane.INFORMATION_MESSAGE);
+            }
+
+            costoTotal = litrosACargar * PRECIO_POR_LITRO;
+        }
+        else {
+            return;
+        }
+
+        // 5. PROCESAR PAGO Y CARGA (Común para ambas opciones)
+        if (jugador.obtenerDinero() < costoTotal) {
+            JOptionPane.showMessageDialog(this,
+                    "No tienes dinero suficiente.\nCosto: $" + costoTotal + "\nTienes: $" + jugador.obtenerDinero(),
+                    "Fondos Insuficientes",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        jugador.gastarDinero(costoTotal);
+
+        autoSeleccionado.cargarGasolinaEspecifica(combustibleActual + litrosACargar);
+
+        JOptionPane.showMessageDialog(this,
+                "Carga exitosa.\n\n" +
+                        "Vehículo: " + autoSeleccionado.obtenerNombre() + "\n" +
+                        "Carga: +" + litrosACargar + " Litros\n" +
+                        "Costo: -$" + costoTotal,
+                "Ticket de Compra",
+                JOptionPane.INFORMATION_MESSAGE);
+
+        actualizarDinero();
+    }
+
+    /**
+     * Permite al jugador agregarse creditos
+     */
     private void agregarCreditos() {
         String entrada = JOptionPane.showInputDialog(this, "Ingrese la cantidad de créditos:");
         if (entrada != null) {
@@ -556,52 +749,34 @@ public class MenuGUI extends JFrame {
 
     // ==================== MISIONES ====================
 
-    //ACA ESTA LA PARTE DE LAS MISIONES EZE (pregunta si neceistas ayuda con la interfaz)
-    
+    /**
+     * Inicia el menu de misiones y te permite comenzar el juegp
+     */
     private void iniciarMisiones() {
         if (garaje.vacio()) {
             JOptionPane.showMessageDialog(this, "No tienes vehículos en el garaje para iniciar una misión.", "Sin vehículos", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        Vehiculo vehInicial = garaje.getVehiculo(0);
-
-        if (vehInicial.obtenerGasolinActual() <= 0) {
-            int costoCarga = vehInicial.cargarTanqueLleno();
-            
-            if (jugador.obtenerDinero() < costoCarga) {
-                JOptionPane.showMessageDialog(this, "No tienes dinero suficiente para cargar combustible.\nCosto: $" + costoCarga, "Fondos insuficientes", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-            
-            jugador.gastarDinero(costoCarga);
-            JOptionPane.showMessageDialog(this, "Se cargó el tanque por $" + costoCarga, "Carga de combustible", JOptionPane.INFORMATION_MESSAGE);
-        }
-
-
-        Juego juego;
-        try {
-            juego = new Juego(1000, vehInicial);
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "No se puede iniciar la misión: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        MenuMisionGUI menuMision = new MenuMisionGUI(this, juego);
+        MenuMisionGUI menuMision = new MenuMisionGUI(this, garaje, jugador);
 
         Runnable tareasFinales = () -> {
 
+            Juego juegoTerminado = menuMision.obtenerJuegoActual();
             Mision mision = menuMision.obtenerMisionSeleccionada();
-            // El mision != null es por si cierra la ventana sin jugar la mision
-            if (mision != null && juego.verificarVictoria()) {
+
+            // Verificamos que se haya jugado (juegoTerminado != null)
+            if (mision != null && juegoTerminado != null && juegoTerminado.verificarVictoria()) {
+
                 int dinero = mision.obtenerRecompensaDinero();
                 int creditos = mision.obtenerRecompensaCreditos();
-                int numbonus;
 
                 jugador.ganarDinero(dinero);
                 garaje.agregarCreditos(creditos);
-                if(juego.verificarRecompensa()){
-                    numbonus = bonus();
+
+                // Verificamos recompensas extra usando el juego que nos devuelve el menú
+                if(juegoTerminado.verificarRecompensa()){
+                    int numbonus = bonus();
                     bonus.añadirBonus(numbonus, jugador, garaje);
                 }
             }
@@ -613,28 +788,39 @@ public class MenuGUI extends JFrame {
             System.out.println("Mantenimiento descontado y UI actualizada.");
         };
 
-        // Este metodo se ejecuta para descontar el mantenimiento y actualizar la UI al terminar la mision y no antes
-        // Lo que hace es ejecutar los tres metodos del final que estan en el runnable de arriba cuando debe ser y no instantaneamente
+        // 4. Conectamos y mostramos
         menuMision.ejecutarAlTerminarMision(tareasFinales);
         menuMision.setVisible(true);
+
     }
 
 
+    /**
+     * obtiene el bonus y avisa al jugador cual es el bonus
+     * @return bonus aleatorio
+     */
     public int bonus()
     {
         int recompensa = bonus.obtenerBonus();
-        avisoBonus(bonus, recompensa);
+        avisoBonus( recompensa);
         return recompensa;
     }
 
-    public void avisoBonus(Bonus bonus,int  num)
+    /**
+     * Muestra al jugador un mensaje donde le muestra el bonus recibido
+     * @param num
+     */
+    public void avisoBonus(int  num)
     {
         String msjrec;
         msjrec = bonus.mensajeBonus(num);
-        JOptionPane.showMessageDialog(null, "¡FELICIDADES! RECOBISTE UN BONUS \nObtuviste " + msjrec, "bonus",JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(null, "¡FELICIDADES! RECIBISTE UN BONUS \nObtuviste " + msjrec, "bonus",JOptionPane.INFORMATION_MESSAGE);
     }
 
 
+    /**
+     * Descuenta a la plata del jugador el coste del mantenimiento
+     */
     private void descontarMantenimiento() {
         double costo = garaje.obtenerCostoMantenimiento();
         jugador.gastarDinero(costo);
@@ -642,47 +828,119 @@ public class MenuGUI extends JFrame {
     }
 
     // ==================== UTILIDADES ====================
-    
+
+    /**
+     * guarda la partida, si es un jugador nuevo guardas colocando un nombre
+     * sino sobreescribe sobre la anterior
+     */
     private void guardarYSalir() {
+
         int opcion = JOptionPane.showConfirmDialog(
-            this,
-            "¿Deseas guardar la partida antes de salir?",
-            "Guardar y Salir",
-            JOptionPane.YES_NO_OPTION
+                this,
+                "¿Deseas guardar la partida antes de salir?",
+                "Guardar y Salir",
+                JOptionPane.YES_NO_CANCEL_OPTION
         );
-        
+
+        if (opcion == JOptionPane.CANCEL_OPTION || opcion == JOptionPane.CLOSED_OPTION) {
+            return;
+        }
+
+        if (opcion == JOptionPane.NO_OPTION) {
+            System.exit(0);
+        }
+
         if (opcion == JOptionPane.YES_OPTION) {
+
+            // Verificamos si es jugador nuevo
+            if (Objects.equals(jugador.obtenerNombre(), "Jugador Nuevo")) {
+                String nombreIngresado = JOptionPane.showInputDialog(
+                        this,
+                        "Por favor, ingresa tu nombre de jugador:",
+                        "Registro de Jugador",
+                        JOptionPane.QUESTION_MESSAGE
+                );
+
+                if (nombreIngresado == null) {
+                    return;
+                }
+
+                if (nombreIngresado.trim().isEmpty()) {
+                    JOptionPane.showMessageDialog(this, "Nombre vacío. Operación cancelada.", "Aviso", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+                jugador.cargarNombre(nombreIngresado);
+            }
+
             guardarPartida();
             JOptionPane.showMessageDialog(this, "Partida guardada exitosamente.", "Guardado", JOptionPane.INFORMATION_MESSAGE);
+
+            System.exit(0);
         }
-        
-        System.exit(0);
     }
 
+    /**
+     * guarda la partida
+     * <p><b> Pre: el jugador ya ingreso su nombre
+     */
     private void guardarPartida() {
         String nombreArchivo = jugador.obtenerNombre() + "_partida.csv";
 
         try (FileWriter archivo = new FileWriter(nombreArchivo)) {
             archivo.write("JUGADOR\n");
             archivo.write(jugador.obtenerNombre() + "\n");
-            archivo.write(jugador.obtenerDinero() + "\n");
+            archivo.write((int)jugador.obtenerDinero() + "\n");
+            archivo.write(garaje.getCreditos() + "\n");
 
             archivo.write("GARAJE\n");
             archivo.write("Capacidad," + garaje.obtenerCapacidadMaxima() + "\n");
-            archivo.write("Vehiculos," + garaje.obtenerCantidadOcupada() + "\n\n");
+            archivo.write("Vehiculos," + garaje.obtenerCantidadOcupada() + "\n");
+            
+            // Guardar vehículos del garaje
+            for (int i = 0; i < garaje.obtenerCantidadOcupada(); i++) {
+                Vehiculo v = garaje.getVehiculo(i);
+                archivo.write(v.obtenerNombre() + "," + 
+                             v.obtenerTipoVehiculo() + "," + 
+                             v.obtenerPrecio() + "," + 
+                             v.obtenerCapacidadGasolina() + "," + 
+                             v.obtenerGasolinaActual() + "," +
+                             v.obtenerKilometraje() + "," + 
+                             v.obtenerVelocidadMaxima() + "," +
+                             v.obtenerCantidadRuedas() + "\n");
+            }
 
-            archivo.write("\nZONA_ESPERA\n");
-            archivo.write(garaje.obtenerCantidadEnEspera());
+            archivo.write("\n\nZONA_ESPERA\n");
+            archivo.write(garaje.obtenerCantidadEnEspera() + "\n");
+
+            Vector<Vehiculo> vehiculosEspera = garaje.obtenerVehiculosEnEspera();
+            for (int i = 0; i < vehiculosEspera.tamanio(); i++) {
+                Vehiculo v = vehiculosEspera.dato(i);
+                archivo.write(v.obtenerNombre() + "," + 
+                            v.obtenerTipoVehiculo() + "," + 
+                            v.obtenerPrecio() + "," + 
+                            v.obtenerCapacidadGasolina() + "," + 
+                            v.obtenerGasolinaActual() + "," +
+                            v.obtenerKilometraje() + "," + 
+                            v.obtenerVelocidadMaxima() + "," +
+                            v.obtenerCantidadRuedas() + "\n");
+            }
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error al guardar la partida: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
+    /**
+     * agrega dinero al jugador
+     */
     private void actualizarDinero() {
         lblDinero.setText("Dinero: $" + jugador.obtenerDinero());
     }
 
+    /**
+     * Verifica si todavia queda plata para jugar
+     * si no queda se acaba el juego
+     */
     private void verificarDinero() {
         if (!jugador.tieneDinero()) {
             JOptionPane.showMessageDialog(this, "Te quedaste sin dinero! Fin del juego.", "Game Over", JOptionPane.ERROR_MESSAGE);
@@ -691,6 +949,10 @@ public class MenuGUI extends JFrame {
         }
     }
 
+    /**
+     * Crea un nuevo archivo .csv con la info de un jugador
+     *
+     */
     private void crearNuevoSaveFileVacio() {
         String nombreArchivo = jugador.obtenerNombre() + "_partida.csv";
         try (FileWriter archivo = new FileWriter(nombreArchivo, false)) {
@@ -701,5 +963,151 @@ public class MenuGUI extends JFrame {
 
     public void iniciar() {
         SwingUtilities.invokeLater(() -> setVisible(true));
+    }
+
+    // ==================== CARGAR PARTIDA ====================
+
+    /**
+     * Te permite seleccionar una partida para cargar
+     * <p><b> Pre: el archivo .csv seleccionado debe ser de una partida guardada
+     * <p><b> Post: carga en el archivo la partida del jugador
+     */
+    private void cargarPartida() {
+        JFileChooser selector = new JFileChooser();
+        selector.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Archivos CSV", "csv"));
+        
+        if (selector.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+            String archivo = selector.getSelectedFile().getAbsolutePath();
+            leerArchivoPartida(archivo);
+        }
+    }
+
+    /**
+     * lee un archivo.csv y carga su informacion
+     * <p><b> Pre: el archivo .csv seleccionado debe existir y ser de una partida guardada
+     * <p><b> Post: carga en el archivo la partida del jugador
+     */
+    private void leerArchivoPartida(String nombreArchivo) {
+        try (Scanner sc = new Scanner(new File(nombreArchivo))) {
+            // Leer datos del jugador
+            sc.nextLine(); // Saltar "JUGADOR"
+            String nombre = sc.nextLine().trim();
+            int dinero = Integer.parseInt(sc.nextLine().trim());
+            int creditos = Integer.parseInt(sc.nextLine().trim());
+            
+            // Actualizar jugador actual
+            this.jugador = new Jugador(nombre, dinero, creditos);
+            
+            // Leer datos del garaje
+            sc.nextLine(); // Saltar "GARAJE"
+            String lineaCapacidad = sc.nextLine();
+            int capacidad = Integer.parseInt(lineaCapacidad.split(",")[1].trim());
+            
+            String lineaVehiculos = sc.nextLine();
+            int cantVehiculos = Integer.parseInt(lineaVehiculos.split(",")[1].trim());
+            
+            // Crear nuevo garaje y configurarlo
+            this.garaje = new Garaje();
+            this.garaje.setCapacidadMaxima(capacidad);
+            this.garaje.setCreditos(creditos);
+            
+            // Leer y agregar vehículos al garaje
+            for (int i = 0; i < cantVehiculos; i++) {
+                if (sc.hasNextLine()) {
+                    String linea = sc.nextLine();
+                    if (!linea.trim().isEmpty()) {
+                        Vehiculo v = crearVehiculoDesdeLinea(linea);
+                        if (v != null) {
+                            garaje.agregarVehiculo(v);
+                        }
+                    }
+                }
+            }
+            
+            // Saltar líneas vacías hasta ZONA_ESPERA
+            while (sc.hasNextLine()) {
+                String linea = sc.nextLine();
+                if (linea.trim().equals("ZONA_ESPERA")) {
+                    break;
+                }
+            }
+            
+            // Leer zona de espera
+            // Saltamos el número de vehículos en espera si existe
+            if (sc.hasNextLine()) {
+                String linea = sc.nextLine();
+                // Si es un número, lo ignoramos. Si no, lo procesamos como vehículo
+                try {
+                    Integer.parseInt(linea.trim());
+                    // Era un número, lo ignoramos y leemos vehículos
+                } catch (NumberFormatException e) {
+                    // No era un número, es un vehículo
+                    if (!linea.trim().isEmpty()) {
+                        Vehiculo v = crearVehiculoDesdeLinea(linea);
+                        if (v != null) {
+                            garaje.agregarVehiculo(v);
+                        }
+                    }
+                }
+            }
+            
+            // Leer resto de vehículos en espera
+            while (sc.hasNextLine()) {
+                String linea = sc.nextLine();
+                if (!linea.trim().isEmpty()) {
+                    Vehiculo v = crearVehiculoDesdeLinea(linea);
+                    if (v != null) {
+                        garaje.agregarVehiculo(v);
+                    }
+                }
+            }
+            
+            // Actualizar interfaz
+            actualizarDinero();
+            mostrarMenuPrincipal();
+            JOptionPane.showMessageDialog(this, "Partida cargada correctamente!", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+            
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error al cargar la partida: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * crea un vehiculo
+     * <p><b> Post: devuelve un vehiculo
+     * @param linea
+     * @return
+     */
+    private Vehiculo crearVehiculoDesdeLinea(String linea) {
+        try {
+            String[] datos = linea.split(",");
+
+            // Formato: nombre,tipo,precio,tanque,gasolina,kilometros,velocidad,cantidadRuedas
+
+            String nombre = datos[0].trim();
+            String tipoStr = datos[1].trim();
+            int precio = Integer.parseInt(datos[2].trim());
+            int tanque = Integer.parseInt(datos[3].trim());
+            int gasolina = Integer.parseInt(datos[4].trim());
+            double kilometros = Double.parseDouble(datos[5].trim());
+            int velocidad = Integer.parseInt(datos[6].trim());
+            int cantidadRuedas = Integer.parseInt(datos[7].trim());
+            
+            // Convertir String a TipoVehiculo
+            TipoVehiculo tipo = TipoVehiculo.valueOf(tipoStr);
+            
+            Vehiculo v = new Vehiculo(nombre, tipo, precio, tanque, velocidad,cantidadRuedas);
+            
+            // Setear gasolina y kilómetros
+            v.modificarGasolinaActual(gasolina);
+            v.aumentarkm((int)kilometros);
+            
+            return v;
+        } catch (Exception e) {
+            System.out.println("Error creando vehículo desde línea: " + e.getMessage());
+            e.printStackTrace();
+            return null;
+        }
     }
 }

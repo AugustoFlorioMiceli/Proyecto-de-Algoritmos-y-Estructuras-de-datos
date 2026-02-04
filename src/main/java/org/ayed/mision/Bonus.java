@@ -11,6 +11,9 @@ import org.ayed.tda.vector.Vector;
 public class Bonus {
     Lista<org.ayed.gta.Vehiculo> exoticos;
 
+    /**
+     * Constructor de Bonus
+     */
     public Bonus()
     {
         Archivos archivos = new Archivos();
@@ -18,6 +21,12 @@ public class Bonus {
         archivos.cargarConcecionario(exoticos, "Exotico.csv");
     }
 
+    /**
+     * Según la recompensa que se tenga hacer, se le añade al jugador
+     * @param num
+     * @param jugador
+     * @param garaje
+     */
     public void añadirBonus(int num, Jugador jugador, Garaje garaje) {
         if (num == 0)
         {
@@ -32,12 +41,22 @@ public class Bonus {
         }
     }
 
+    /**
+     * Elige aleatoriamente un auto exotico que darle al jugador
+     * <p><b> Pre: la lista de autos exoticos debe estar cargada
+     * <p><b> Post: devuelve un auto exotico
+     * @return vehiculo exotico
+     */
     public Vehiculo bonusExotico()
     {
         int posauto = (int) (Math.random() * (exoticos.tamanio() - 1) + 1);
         return  exoticos.dato(posauto);
     }
 
+    /**
+     * Determina cual va a ser el bonus aleatorio
+     * @return recompensa
+     */
     public int obtenerBonus()
     {
         int num = bonusAleatorio();
@@ -45,12 +64,23 @@ public class Bonus {
         return recompensa;
     }
 
+    /**
+     * Elige aleatoriamente un número entre 1 y 7 para elegir le bonus
+     * @return numero
+     */
     public int bonusAleatorio()
     {
         int num = (int) (Math.random() * (7 - 1 + 1) + 1);
         return num;
     }
 
+    /**
+     * Segun el numero recibido determina
+     * cual es la recompensa
+     * <p><b> Pre: recibe un número válido para recibir la recompensa
+     * @param num
+     * @return recompensa
+     */
     public int elergirBonus(int num)
     {
         int recompensa = 0;
@@ -65,6 +95,11 @@ public class Bonus {
         return recompensa;
     }
 
+    /**
+     * Según la recompensa que sea entregado, define el mensaje que se le muestra al jugador
+     * @param num
+     * @return mensaje
+     */
     public String mensajeBonus(int num)
     {
         String mensaje = "";
@@ -76,9 +111,9 @@ public class Bonus {
         {
             mensaje = " 25 Creditos";
         }
-        else if (num == 2000)
+        else if (num == 20000)
         {
-            mensaje = "$2000";
+            mensaje = "$20000";
         }
         return mensaje;
     }

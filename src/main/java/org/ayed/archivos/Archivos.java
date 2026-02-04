@@ -12,15 +12,16 @@ import org.ayed.tda.lista.Lista;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
+
 
 public class Archivos
 {
     /**
      * Carga los vehículos del concesionario desde el archivo CSV
-     * Formato CSV: nombre,capacidadGasolina,velocidadMaxima,tipo,precio
+     * Formato CSV: nombre,capacidadGasolina,velocidadMaxima,tipo,precio,ruedas
+     * <p><b> Pre: el archivo debe existir
+     * <p><b> Post: carga toda la información del csv
      * @param vehiculos Lista donde se cargarán los vehículos
      */
     public void cargarConcecionario(Lista<Vehiculo> vehiculos, String doc) {
@@ -41,17 +42,33 @@ public class Archivos
                 linea = lector.nextLine();
                 datos = linea.split(",");
 
-                // Formato CSV: nombre,capacidadGasolina,velocidadMaxima,tipo,precio
-                if (datos.length >= 5) {
+                // Formato CSV: nombre,capacidadGasolina,velocidadMaxima,tipo,precio,ruedas
+                if (datos.length >= 6) {
                     try {
                         String nombre = datos[0].trim();
                         int capacidadGasolina = Integer.parseInt(datos[1].trim());
                         int velocidadMaxima = Integer.parseInt(datos[2].trim());
                         TipoVehiculo tipo = TipoVehiculo.valueOf(datos[3].trim().toUpperCase());
                         int precio = Integer.parseInt(datos[4].trim());
+                        int ruedas = Integer.parseInt(datos[5].trim());
 
-                        Vehiculo vehiculo = new Vehiculo(nombre, tipo, precio, capacidadGasolina, velocidadMaxima);
-                        vehiculos.agregar(vehiculo);
+                        // Crear el vehículo específico según su tipo
+                        Vehiculo vehiculo = null;
+                        switch (tipo) {
+                            case AUTO:
+                                vehiculo = new Auto(nombre, precio, capacidadGasolina, velocidadMaxima, ruedas);
+                                break;
+                            case MOTO:
+                                vehiculo = new Moto(nombre, precio, capacidadGasolina, velocidadMaxima, ruedas);
+                                break;
+                            case EXOTICO:
+                                vehiculo = new Exotico(nombre, precio, capacidadGasolina, velocidadMaxima, ruedas);
+                                break;
+                        }
+
+                        if (vehiculo != null) {
+                            vehiculos.agregar(vehiculo);
+                        }
 
                     } catch (NumberFormatException e) {
                         System.out.println("Error al parsear números en la línea: " + linea);
@@ -83,9 +100,9 @@ public class Archivos
         try {
             File archivo = new File(rutaArchivo);
             Scanner lector = new Scanner(archivo);
-            List<String> jugadorLines = new ArrayList<>();
-            List<String> garajeLines = new ArrayList<>();
-            List<String> zonaLines = new ArrayList<>();
+            Lista<String> jugadorLines = new Lista<>();
+            Lista<String> garajeLines = new Lista<>();
+            Lista<String> zonaLines = new Lista<>();
 
             String current = null;
             while (lector.hasNextLine()) {
@@ -101,13 +118,13 @@ public class Archivos
                 if (current == null) continue;
                 switch (current) {
                     case "JUGADOR":
-                        jugadorLines.add(l);
+                        jugadorLines.agregar(l);
                         break;
                     case "GARAJE":
-                        garajeLines.add(l);
+                        garajeLines.agregar(l);
                         break;
                     case "ZONA_ESPERA":
-                        zonaLines.add(l);
+                        zonaLines.agregar(l);
                         break;
                 }
             }
@@ -116,23 +133,24 @@ public class Archivos
 
             // Procesar JUGADOR
             Jugador jugador = null;
-            if (!jugadorLines.isEmpty()) {
-                String nombre = jugadorLines.size() > 0 ? jugadorLines.get(0) : "Jugador";
+            if (!jugadorLines.vacio()) {
+                String nombre = jugadorLines.tamanio() > 0 ? jugadorLines.dato(0) : "Jugador";
                 double dinero = 0.0;
                 int creditos = 0;
-                if (jugadorLines.size() > 1) {
-                    try { dinero = Double.parseDouble(jugadorLines.get(1)); } catch (NumberFormatException ignored) {}
+                if (jugadorLines.tamanio() > 1) {
+                    try { dinero = Double.parseDouble(jugadorLines.dato(1)); } catch (NumberFormatException ignored) {}
                 }
-                if (jugadorLines.size() > 2) {
-                    try { creditos = Integer.parseInt(jugadorLines.get(2)); } catch (NumberFormatException ignored) {}
+                if (jugadorLines.tamanio() > 2) {
+                    try { creditos = Integer.parseInt(jugadorLines.dato(2)); } catch (NumberFormatException ignored) {}
                 }
                 jugador = new Jugador(nombre, dinero, creditos);
             }
 
             // Procesar GARAJE: obtener capacidad y lista de vehiculos
             int capacidad = -1;
-            List<String> vehiculosGaraje = new ArrayList<>();
-            for (String gline : garajeLines) {
+            Lista<String> vehiculosGaraje = new Lista<>();
+            for (int i = 0; i < garajeLines.tamanio(); i++) {
+                String gline = garajeLines.dato(i);
                 if (gline.startsWith("Capacidad")) {
                     String[] p = gline.split(",");
                     if (p.length > 1) {
@@ -143,14 +161,15 @@ public class Archivos
                     continue;
                 } else {
                     // posible linea de vehiculo
-                    if (gline.contains(",")) vehiculosGaraje.add(gline);
+                    if (gline.contains(",")) vehiculosGaraje.agregar(gline);
                 }
             }
 
             if (capacidad > -1) garaje.setCapacidadMaxima(capacidad);
 
             // Agregar vehiculos de garaje primero
-            for (String vline : vehiculosGaraje) {
+            for (int i = 0; i < vehiculosGaraje.tamanio(); i++) {
+                String vline = vehiculosGaraje.dato(i);
                 String[] datos = vline.split(",");
                 if (datos.length < 5) continue;
                 String nombre = datos[0];
@@ -162,8 +181,8 @@ public class Archivos
                 Vehiculo v = null;
                 if (tipo != null) {
                     switch (tipo) {
-                        case AUTO: v = new Auto(nombre, precio, capacidadGasolina, 180); break;
-                        case MOTO: v = new Moto(nombre, precio, capacidadGasolina, 120); break;
+                        case AUTO: v = new Auto(nombre, precio, capacidadGasolina, 180, ruedas); break;
+                        case MOTO: v = new Moto(nombre, precio, capacidadGasolina, 120, ruedas); break;
                         case EXOTICO: v = new Exotico(nombre, precio, capacidadGasolina, 200, ruedas); break;
                     }
                 }
@@ -173,14 +192,16 @@ public class Archivos
             }
 
             // Procesar ZONA_ESPERA: si hay lineas de vehiculo, agregarlas; si es un numero, ignorar
-            List<String> vehiculosZona = new ArrayList<>();
-            for (String zline : zonaLines) {
+            Lista<String> vehiculosZona = new Lista<>();
+            for (int i = 0; i < zonaLines.tamanio(); i++) {
+                String zline = zonaLines.dato(i);
                 if (zline.matches("^\\d+$")) continue;
-                if (zline.contains(",")) vehiculosZona.add(zline);
+                if (zline.contains(",")) vehiculosZona.agregar(zline);
             }
 
             // Agregar vehiculos de zona: llamar a agregarVehiculo hará que, si el garaje está lleno, los coloque en la cola
-            for (String vline : vehiculosZona) {
+            for (int i = 0; i < vehiculosZona.tamanio(); i++) {
+                String vline = vehiculosZona.dato(i);
                 String[] datos = vline.split(",");
                 if (datos.length < 5) continue;
                 String nombre = datos[0];
@@ -192,8 +213,8 @@ public class Archivos
                 Vehiculo v = null;
                 if (tipo != null) {
                     switch (tipo) {
-                        case AUTO: v = new Auto(nombre, precio, capacidadGasolina, 180); break;
-                        case MOTO: v = new Moto(nombre, precio, capacidadGasolina, 120); break;
+                        case AUTO: v = new Auto(nombre, precio, capacidadGasolina, 180, ruedas); break;
+                        case MOTO: v = new Moto(nombre, precio, capacidadGasolina, 120, ruedas); break;
                         case EXOTICO: v = new Exotico(nombre, precio, capacidadGasolina, 200, ruedas); break;
                     }
                 }
@@ -210,6 +231,12 @@ public class Archivos
         }
     }
 
+    /**
+     * carga el mapa desde mapa.csv
+     * <p><b> Pre: mapa.csv debe existir
+     * <p><b> Post: carga el mapa
+     * @param mapa
+     */
     public void cargarmapa(Mapa mapa) {
         try {
             File archivo = new File("src/main/java/org/ayed/archivos/Mapa.csv");
@@ -235,6 +262,12 @@ public class Archivos
         }
     }
 
+    /**
+     * pasa de un vector de Strings a uno de char
+     * para poder usarlo en el mapa
+     * @param datos
+     * @return
+     */
     public char[] parseCharVector(String[] datos){
         char [] fila = new char[datos.length];
         for (int i = 0; i < datos.length; i++){

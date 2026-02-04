@@ -17,9 +17,9 @@ public class Auto extends Vehiculo {
      * @param precio El precio del auto
      * @param capacidadGasolina La capacidad máxima de gasolina en litros
      * @param velocidadMaxima La velocidad máxima en km/h
+     * @param ruedas La cantidad de ruedas del auto
      */
-
-    public Auto(String nombre, int precio, int capacidadGasolina, int velocidadMaxima) {
-        super(nombre, TipoVehiculo.AUTO, precio, capacidadGasolina, velocidadMaxima);
+    public Auto(String nombre, int precio, int capacidadGasolina, int velocidadMaxima, int ruedas) {
+        super(nombre, TipoVehiculo.AUTO, precio, capacidadGasolina, velocidadMaxima, ruedas);
     }
 }

@@ -19,34 +19,30 @@ public class Juego
     JFrame ventana;
     org.ayed.mision.Mapa mapa;
     Archivos archivos;
-    int tiempo;
     boolean victoria;
     boolean recompensaextra;
     private volatile boolean juegoCancelado = false;
 
+    /**
+     * Constructor de Juego
+     * @param tiempo
+     * @param vehiculo
+     */
     public Juego(int tiempo, Vehiculo vehiculo)
     {
         ventana = new JFrame();
         mapa = new Mapa(vehiculo, tiempo);
         archivos = new Archivos();
-        this.tiempo = tiempo;
         archivos.cargarmapa(this.mapa);
-        // Verificar que el mapa fue cargado por Archivos.cargarmapa antes de crear el grafo
         if (this.mapa == null || this.mapa.mapa == null) {
             throw new IllegalStateException("No se pudo cargar el mapa de la misión (falta Mapa.csv)");
         }
         mapa.crearGrafo();
     }
 
-    public void cambiarVehiculo(Vehiculo vehiculo) { mapa.cambiarVehiculo(vehiculo);}
-
-    public void reiniciarJuego(int tiempo)
-    {
-        victoria = false;
-        recompensaextra = false;
-        mapa.cambiarTiempo(tiempo);
-        archivos.cargarmapa(this.mapa);
-    }
+    /**
+     * crea la ventana donde se vera el mapa
+     */
     public void ventana()
     {
         ventana.add(mapa);
@@ -64,6 +60,10 @@ public class Juego
         ventana.setVisible(true);
     }
 
+    /**
+     * Comienza el juego, define aleatoriamente las calles demoradas, la salida y el destino
+     * termina el juego cuando se acabe el temp, la nafta o se cierre el juego
+     */
     public void jugar(){
         mapa.traficoDemorado();
         mapa.caminoMision();
@@ -87,15 +87,25 @@ public class Juego
             } catch (InterruptedException e) {
                 break;
             }
-            // Esta validacion se hace para forzar la derrota si se cierra la ventana.
             if (juegoCancelado) {
-                victoria = false; // ¡FUERZAS LA DERROTA!
+                victoria = false;
             }
         }
         SwingUtilities.invokeLater(() -> ventana.dispose());
     }
 
+    /**
+     * devuelve si se gano el juego
+     * <p><b> Pre: el juego se tiene que haber jugado
+     * @return true si gano la mision
+     */
     public boolean verificarVictoria() {return victoria;}
 
+
+    /**
+     * devuelve si se gano el bonus
+     * <p><b> Pre: el juego se tiene que haber jugado
+     * @return true si recogio la recompensa
+     */
     public boolean verificarRecompensa() {return recompensaextra;}
 }

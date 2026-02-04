@@ -1,28 +1,21 @@
 package org.ayed.mision;
 
-import org.ayed.gta.TipoVehiculo;
 import org.ayed.gta.Vehiculo;
-import org.ayed.mision.Gps;
-import org.ayed.mision.Temporizador;
 import org.ayed.tda.grafo.Grafo;
 import org.ayed.tda.lista.Lista;
-import org.ayed.tda.vector.Vector;
-import org.ayed.tda.lista.Cola;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
 
+/**
+ * Contructor de Mapa
+ */
 public class Mapa extends JPanel implements KeyListener
 {
-    org.ayed.mision.Gps gps = new Gps();
     Grafo<String> grafo;
     String[] vertices;
-    int tiempo;
     org.ayed.mision.Temporizador reloj;
     Vehiculo vehiculo;
     boolean recompensa;
@@ -33,17 +26,26 @@ public class Mapa extends JPanel implements KeyListener
     char[][] mapa;
     char[][] mapa_original;
 
+    /**
+     * verifica que le tiempo no se halla acabado
+     * @return true si se acabo el tiempo
+     */
     public boolean finTiempo() {return reloj.finDelJuego();}
 
-    public void cambiarTiempo(int tiempo){reloj.cambiarTiempo(tiempo);}
 
-    public void cambiarVehiculo(Vehiculo vehiculo){this.vehiculo=vehiculo;}
-
+    /**
+     * Verifica si el jugador llego al destino y devuelve si llego o no
+     * @return boolean
+     */
     public boolean verificarVictoria()
     {
         return posjugador[0] == posdestino[0] && posjugador[1] == posdestino[1];
     }
 
+    /**
+     * Verifica si el jugador recogio el bonus
+     * @return boolean
+     */
     public boolean verificarRecompensa() {return recompensa;}
 
     public Mapa(Vehiculo vehiculo, int tiempojuego)
@@ -61,38 +63,75 @@ public class Mapa extends JPanel implements KeyListener
         addKeyListener(this);
     }
 
-    public boolean sinNafta(){return vehiculo.obtenerGasolinActual() <= 0;}
+    /**
+     * devuelve true si el vehiculo se quedo sin gasolina
+     * @return
+     */
+    public boolean sinNafta(){return vehiculo.obtenerGasolinaActual() <= 0;}
 
+    /**
+     * Modifica con daca movimiento el estado del vehiculo
+     * saca gasolina y aumenta los km del vehoculo
+     */
     public void modificarEstadoVehiculo(){
-        vehiculo.modificarGasolinaActual(vehiculo.obtenerGasolinActual() - 1);
+        vehiculo.modificarGasolinaActual(vehiculo.obtenerGasolinaActual() - 1);
         vehiculo.aumentarkm(1);
     }
+
+    /**
+     * Carga el mapa para modificar
+     * <p><b>pre: el mapa debe estar cargado en un archivo
+     * @param mapa
+     */
     public void cargarMapa(char[][] mapa)
     {
         this.mapa = mapa;
     }
+
+    /**
+     * Carga el mapa original
+     * <p><b>pre: el mapa debe estar cargado en un archivo
+     * @param mapa
+     */
     public void cargarMapaOriginal(char[][] mapa)
     {
         this.mapa_original = mapa;
     }
+
+    /**
+     * Recarga el gps, borra el camino viejo, dibuja el nuevo
+     */
     public void recargarGps()
     {
+        org.ayed.mision.Gps gps = new Gps();
         Lista<int[]> camino = gps.calcularGps(grafo, vertices, this);
         borrarCamino();
         dibujarCamino(camino);
 
     }
+
+    /**
+     * mueve si es posible al jugador hacia la izquierda
+     * verfica el estado de la celda, si es la celda bonus
+     * o si es una com trafico
+     * <p><b> Pre: el mapa debe estar cargado
+     * <p><b> Post: si es posible mueve el jugador
+     */
     public void moverizquierda() {
-        boolean mover = true;
         char letra_original = mapa_original[posjugador[0]][posjugador[1]];
-        if(letra_original == 'j') letra_original = 's';
-        if (posjugador[1] - 1 < 0) mover = false;
-        else if (mapa[posjugador[0]][posjugador[1] - 1] == '#') mover = false;
+
+        if(letra_original == 'j')
+            letra_original = 's';
+
+        if (posjugador[1] - 1 < 0)
+            return;
+        else if (mapa[posjugador[0]][posjugador[1] - 1] == '#')
+            return;
         else {
             mapa[posjugador[0]][posjugador[1]] = letra_original;
             posjugador[1]--;
-            mapa[posjugador[0]][posjugador[1]] = 'j';
             reloj.restarTiempo(mapa[posjugador[0]][posjugador[1]] == 'r');
+            mapa[posjugador[0]][posjugador[1]] = 'j';
             modificarEstadoVehiculo();
             recargarGps();
         }
@@ -102,19 +141,30 @@ public class Mapa extends JPanel implements KeyListener
             recompensa = true;
 
         }
-
     }
+
+    /**
+     * mueve si es posible al jugador hacia la derecha
+     * verfica el estado de la celda, si es la celda bonus
+     * o si es una com trafico
+     * <p><b> Pre: el mapa debe estar cargado
+     * <p><b> Post: si es posible mueve el jugador
+     */
     public void moverderecha() {
-        boolean mover = true;
         char letra_original = mapa_original[posjugador[0]][posjugador[1]];
-        if(letra_original == 'j') letra_original = 's';
-        if (posjugador[1] + 1 >= mapa[0].length) mover = false;
-        else if (mapa[posjugador[0]][posjugador[1] + 1] == '#') mover = false;
+
+        if(letra_original == 'j')
+            letra_original = 's';
+
+        if (posjugador[1] + 1 >= mapa[0].length)
+            return;
+        else if (mapa[posjugador[0]][posjugador[1] + 1] == '#')
+            return;
         else {
             mapa[posjugador[0]][posjugador[1]] = letra_original;
             posjugador[1]++;
-            mapa[posjugador[0]][posjugador[1]] = 'j';
             reloj.restarTiempo(mapa[posjugador[0]][posjugador[1]] == 'r');
+            mapa[posjugador[0]][posjugador[1]] = 'j';
             modificarEstadoVehiculo();
             recargarGps();
         }
@@ -125,17 +175,29 @@ public class Mapa extends JPanel implements KeyListener
 
         }
     }
+
+    /**
+     * mueve si es posible al jugador hacia arriba
+     * verfica el estado de la celda, si es la celda bonus
+     * o si es una com trafico
+     * <p><b> Pre: el mapa debe estar cargado
+     * <p><b> Post: si es posible mueve el jugador
+     */
     public void movearriba() {
-        boolean mover = true;
         char letra_original = mapa_original[posjugador[0]][posjugador[1]];
-        if(letra_original == 'j') letra_original = 's';
-        if (posjugador[0] - 1 < 0) mover = false;
-        else if (mapa[posjugador[0] - 1][posjugador[1]] == '#') mover = false;
+
+        if(letra_original == 'j')
+            letra_original = 's';
+
+        if (posjugador[0] - 1 < 0)
+            return;
+        else if (mapa[posjugador[0] - 1][posjugador[1]] == '#')
+            return;
         else {
             mapa[posjugador[0]][posjugador[1]] = letra_original;
             posjugador[0]--;
-            mapa[posjugador[0]][posjugador[1]] = 'j';
             reloj.restarTiempo(mapa[posjugador[0]][posjugador[1]] == 'r');
+            mapa[posjugador[0]][posjugador[1]] = 'j';
             modificarEstadoVehiculo();
             recargarGps();
         }
@@ -147,17 +209,28 @@ public class Mapa extends JPanel implements KeyListener
         }
     }
 
+    /**
+     * mueve si es posible al jugador hacia abajo
+     * verfica el estado de la celda, si es la celda bonus
+     * o si es una com trafico
+     * <p><b> Pre: el mapa debe estar cargado
+     * <p><b> Post: si es posible mueve el jugador
+     */
     public void moverabajo() {
-        boolean mover = true;
         char letra_original = mapa_original[posjugador[0]][posjugador[1]];
-        if(letra_original == 'j') letra_original = 's';
-        if (posjugador[0] + 1 >= mapa.length) mover = false;
-        else if(mapa[posjugador[0] + 1][posjugador[1]] == '#') mover = false;
+
+        if(letra_original == 'j')
+            letra_original = 's';
+
+        if (posjugador[0] + 1 >= mapa.length)
+            return;
+        else if(mapa[posjugador[0] + 1][posjugador[1]] == '#')
+            return;
         else {
             mapa[posjugador[0]][posjugador[1]] = letra_original;
             posjugador[0]++;
-            mapa[posjugador[0]][posjugador[1]] = 'j';
             reloj.restarTiempo(mapa[posjugador[0]][posjugador[1]] == 'r');
+            mapa[posjugador[0]][posjugador[1]] = 'j';
             modificarEstadoVehiculo();
             recargarGps();
         }
@@ -169,6 +242,11 @@ public class Mapa extends JPanel implements KeyListener
         }
     }
 
+    /**
+     * Define donde están la salida y el destino,
+     * también añade el bonus
+     * <p><b>Pre: el mapa tiene que estar cargado
+     */
     public void caminoMision()
     {
         int alto = mapa.length;
@@ -197,6 +275,10 @@ public class Mapa extends JPanel implements KeyListener
         mapa[possalida[0]][possalida[1]] = 'j';
     }
 
+    /**
+     * Añade a las celdas del mapa aleatoriamente un tráfico demorado
+     * <p><b>Pre: el mapa tiene que estar ya cargado
+     */
     public void traficoDemorado()
     {
         int numaleatorio;
@@ -214,6 +296,10 @@ public class Mapa extends JPanel implements KeyListener
         }
     }
 
+    /**
+     * Borra el camino hasta el destino
+     * <p><b>Pre: tiene que haber un camino ya hecho
+     */
     public void borrarCamino()
     {
         for (int f = 0; f < mapa.length; f++)
@@ -227,6 +313,11 @@ public class Mapa extends JPanel implements KeyListener
             }
         }
     }
+
+    /**
+     * Crea el grafo que se utiliza para el gps
+     * <p><b>Pre: el mapa tiene que estar cargado
+     */
     public void crearGrafo()
     {
         String anterior;
@@ -262,7 +353,12 @@ public class Mapa extends JPanel implements KeyListener
             }
         }
     }
-    public void posJugador(){
+
+    /**
+     * Encuentra donde está ubicado el jugador en el mapa
+     * y devuelve un int[] con las coordenadas
+     */
+    public int[] posJugador(){
         for(int f = 0; f < mapa.length; f++){
             for(int c = 0; c < mapa[0].length; c++){
                 if(mapa[f][c] == 'j'){
@@ -271,15 +367,15 @@ public class Mapa extends JPanel implements KeyListener
                 }
             }
         }
-    }
-
-    public int[] posiciones()
-    {
-        posJugador();
         int[] pos = {posjugador[0], posjugador[1], posdestino[0], posdestino[1]};
         return pos;
     }
 
+    /**
+     * Dibuja el camino desde el jugador hasta el destino,
+     * <p><b> Pre: el camino ya fue calaculado
+     * @param camino
+     */
     public void dibujarCamino(Lista<int[]> camino)
     {
         char celda;
@@ -297,6 +393,12 @@ public class Mapa extends JPanel implements KeyListener
         }
     }
 
+    /**
+     * Determina si ahi que dibujar el camino en una casilla o no
+     * @param posfila
+     * @param poscol
+     * @return true si ahi que dibujar en esa celda
+     */
     public boolean dibujar(int posfila, int poscol)
     {
         boolean dibujar = true;
@@ -306,6 +408,10 @@ public class Mapa extends JPanel implements KeyListener
         return dibujar;
     }
 
+    /**
+     * Dibuja el mapa, dependiendo de que sea cada celda
+     * @param g the <code>Graphics</code> object to protect
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -332,10 +438,15 @@ public class Mapa extends JPanel implements KeyListener
         g.setColor(Color.black);
         g.setFont(new Font("Arial", Font.BOLD, 30));
         g.drawString("Tiempo: " + reloj.tiempo, 50, 28);
-        g.drawString("Gasolina: " + vehiculo.obtenerGasolinActual(), 50, 52);
+        g.drawString("Gasolina: " + vehiculo.obtenerGasolinaActual(), 50, 52);
 
     }
 
+    /**
+     * Si el apreto una tecla de movimiento,
+     * ejecuta las funciones requeridas
+     * @param e the event to be processed
+     */
     @Override
     public void keyPressed(KeyEvent e)
     {

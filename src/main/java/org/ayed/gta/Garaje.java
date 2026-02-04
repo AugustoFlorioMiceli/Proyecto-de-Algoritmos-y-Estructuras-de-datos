@@ -1,8 +1,5 @@
 package org.ayed.gta;
 
-import org.ayed.gta.ExcepcionGaraje;
-import org.ayed.gta.TipoVehiculo;
-import org.ayed.gta.Vehiculo;
 import org.ayed.tda.vector.Vector;
 import org.ayed.tda.lista.Cola;
 
@@ -270,6 +267,10 @@ public class Garaje {
         this.creditos = creditos;
     }
 
+    public Vector<Vehiculo> obtenerVectorVehiculos() {
+        return this.vehiculos;
+    }
+
     /**
      * muestra por pantalla los vehiculos del garage y sus datos
      */
@@ -291,11 +292,42 @@ public class Garaje {
 
         for (int i = 0; i < vehiculos.tamanio(); i++) {
             Vehiculo v = vehiculos.dato(i);
-            if (v != null && tipoRequerido.equals(v.getTipo())) {
+            if (v != null && tipoRequerido.equals(v.obtenerTipoVehiculo())) {
             return v;
             }
         }
 
         throw new ExcepcionGaraje("No existe vehículo compatible con el tipo: '" + tipoRequerido + "'");
     }
+
+        /**
+     * Obtiene todos los vehículos de la zona de espera en un Vector.
+     * Vacía temporalmente la cola y luego la restaura.
+     * 
+     * @return Vector con los vehículos de la zona de espera
+     */
+    public Vector<Vehiculo> obtenerVehiculosEnEspera() {
+        Vector<Vehiculo> vehiculosEspera = new Vector<>();
+        Cola<Vehiculo> colaTemp = new Cola<>();
+        
+        while (!zonaEspera.vacio()) {
+            Vehiculo v = zonaEspera.eliminar();
+            vehiculosEspera.agregar(v);
+            colaTemp.agregar(v);
+        }
+        
+        zonaEspera = colaTemp;
+        return vehiculosEspera;
+    }
+
+    /**
+     * Agrega un vehículo directamente a la zona de espera.
+     * 
+     * @param vehiculo El vehículo a agregar
+     */
+    public void agregarAZonaEspera(Vehiculo vehiculo) {
+        zonaEspera.agregar(vehiculo);
+    }
+
+
 }

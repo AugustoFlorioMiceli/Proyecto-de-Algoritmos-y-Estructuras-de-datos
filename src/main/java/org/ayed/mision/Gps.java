@@ -7,10 +7,18 @@ import org.ayed.tda.lista.Lista;
 import java.util.Map;
 
 public class Gps {
+    /**
+     * Usa el algoritmo djikstra para calcular el camino minimo desde el jugador hasta el destino
+     * <p><b>
+     * @param grafo
+     * @param vertices
+     * @param mapa
+     * @return camino
+     */
     public Lista<int[]> calcularGps(Grafo<String> grafo, String[] vertices, Mapa mapa)
     {
         int n = vertices.length;
-        int[] pos = mapa.posiciones();
+        int[] pos = mapa.posJugador();
         int salida = obtenerIndice(vertices, pos[0], pos[1]);
         int destino = obtenerIndice(vertices, pos[2], pos[3]);
         int inf = Integer.MAX_VALUE;
@@ -50,6 +58,16 @@ public class Gps {
         Lista<int[]> camino = construirCamino(destino, predecesores, vertices);
         return camino;
     }
+
+    /**
+     * Calcula el camino hacia el destino
+     * <p><b>Pre: ya se callculo los caminos minimos
+     * <p><b>Post: devuelve el camino mas corto hacia el destino
+     * @param destino
+     * @param predecesores
+     * @param vertices
+     * @return camino
+     */
     public Lista<int[]>  construirCamino(int destino, int[] predecesores, String[] vertices){
         Lista<int[]> camino = new Lista<>();
         for(int i = destino; i >= 0; i = predecesores[i]){
@@ -59,6 +77,13 @@ public class Gps {
         }
         return camino;
     }
+
+    /**
+     * Recibe un vertice en formato string
+     * y devuelve un vector con la fila y col
+     * @param vertice
+     * @return int[] vector
+     */
     public int[] parseVector(String vertice) {
         String[] datos = vertice.split(",");
         int fila = Integer.parseInt(datos[0]);
@@ -66,6 +91,14 @@ public class Gps {
         int[] vector = {fila,col};
         return vector;
     }
+
+    /**
+     * Inicializa los valores de los vectores necesarios
+     * param calcular el camino
+     * @param distancia
+     * @param predecesores
+     * @param visitados
+     */
     public void inicializarValores(int[] distancia, int[] predecesores, boolean[] visitados){
         int inf = Integer.MAX_VALUE;
         for(int i = 0; i < distancia.length; i++){
@@ -74,6 +107,14 @@ public class Gps {
             visitados[i] = false;
         }
     }
+
+    /**
+     * Obtiene el indice  de un vertice em el vector de string vertice
+     * @param vertices
+     * @param f
+     * @param c
+     * @return indice del vertice
+     */
     public int obtenerIndice(String[] vertices, int f, int c) {
         int indice = -1;
         boolean fin = false;

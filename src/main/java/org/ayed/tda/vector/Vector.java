@@ -4,13 +4,14 @@ public class Vector<T> {
     private T[] datos;
     private int tamanioFisico;
     private int tamanioLogico;
+    private static final int TAMANIO_INICIAL = 0;
 
     /**
      * Constructor de Vector.
      */
     @SuppressWarnings("unchecked")
     public Vector() {
-        this.tamanioFisico = 0;
+        this.tamanioFisico = TAMANIO_INICIAL;
         this.tamanioLogico = 0;
         this.datos = (T[]) new Object[this.tamanioFisico];
     }
@@ -20,12 +21,13 @@ public class Vector<T> {
      *
      * @param vector Vector a copiar.
      *               No puede ser nulo.
-     * @throws org.ayed.tda.vector.ExcepcionVector si el vector es nulo.
+     * @throws ExcepcionVector si el vector es nulo.
      */
     @SuppressWarnings("unchecked")
     public Vector(Vector<T> vector) {
-        if (vector == null)
-            throw new org.ayed.tda.vector.ExcepcionVector("el vector dado es nulo");
+        if (vector == null) {
+            throw new ExcepcionVector("El vector dado es nulo");
+        }
         this.tamanioFisico = vector.tamanioFisico;
         this.tamanioLogico = vector.tamanioLogico;
         this.datos = (T[]) new Object[this.tamanioFisico];
@@ -34,34 +36,41 @@ public class Vector<T> {
         }
     }
 
-    private void redimensionarFactorUno(Vector<T> vector) {
-        this.tamanioFisico = vector.tamanioFisico + 1;
-        this.tamanioLogico = vector.tamanioLogico;
-        this.datos = (T[]) new Object[this.tamanioFisico];
-        for (int i = 0; i < this.tamanioLogico; i++) {
-            this.datos[i] = vector.datos[i];
+    /**
+     * Redimensiona el vector duplicando su capacidad (factor-of-two).
+     */
+    @SuppressWarnings("unchecked")
+    private void redimensionarFactorDos() {
+        int nuevoTamanio = tamanioFisico == 0 ? 1 : tamanioFisico * 2;
+        T[] nuevosDatos = (T[]) new Object[nuevoTamanio];
+        
+        for (int i = 0; i < tamanioLogico; i++) {
+            nuevosDatos[i] = datos[i];
         }
+        
+        datos = nuevosDatos;
+        tamanioFisico = nuevoTamanio;
     }
-
 
     /**
-     * elimina un espacio del vector
-     * el tamaño fisicp y logico se resta en uno
-     * @param vector
+     * Reduce el tamaño del vector a la mitad si es necesario.
+     * Aplica múltiples reducciones consecutivas mientras sea posible.
+     * Reduce cuando el tamaño lógico es menor o igual a la mitad del tamaño físico.
      */
-    private void redimension_Eliminar_Espacio(Vector<T> vector) {
-        this.tamanioFisico = vector.tamanioFisico - 1;
-        this.tamanioLogico = vector.tamanioLogico - 1;
-        this.datos = (T[]) new Object[this.tamanioFisico];
-        for (int i = 0; i < this.tamanioLogico; i++) {
-            this.datos[i] = vector.datos[i];
-        }
-    }
-
-    public void mostrarElementos() {
-        for (int i = 0; i < this.tamanioLogico; i++) {
-            if (!(this.datos[i] == null))
-                System.out.println(this.datos[i]);
+    @SuppressWarnings("unchecked")
+    private void reducirTamanio() {
+        // Reducir repetidamente mientras el tamaño lógico * 2 sea menor o igual al tamaño físico
+        // Y el tamaño físico sea mayor que 1
+        while (tamanioFisico > 1 && tamanioLogico * 2 <= tamanioFisico) {
+            int nuevoTamanio = tamanioFisico / 2;
+            T[] nuevosDatos = (T[]) new Object[nuevoTamanio];
+            
+            for (int i = 0; i < tamanioLogico; i++) {
+                nuevosDatos[i] = datos[i];
+            }
+            
+            datos = nuevosDatos;
+            tamanioFisico = nuevoTamanio;
         }
     }
 
@@ -71,10 +80,11 @@ public class Vector<T> {
      * @param dato Dato a agregar.
      */
     public void agregar(T dato) {
-        if (this.tamanioLogico == tamanioFisico)
-            redimensionarFactorUno(new Vector<>(this));
-        this.datos[tamanioLogico] = dato;
-        this.tamanioLogico++;
+        if (tamanioLogico == tamanioFisico) {
+            redimensionarFactorDos();
+        }
+        datos[tamanioLogico] = dato;
+        tamanioLogico++;
     }
 
     /**
@@ -94,36 +104,42 @@ public class Vector<T> {
      * @param indice Índice en el que se inserta el dato.
      *               No puede ser negativo.
      *               No puede ser mayor que el tamaño del vector.
-     * @throws org.ayed.tda.vector.ExcepcionVector si el índice no es válido.
+     * @throws ExcepcionVector si el índice no es válido.
      */
     public void agregar(T dato, int indice) {
-        if (this.tamanioLogico >= this.tamanioFisico)
-            redimensionarFactorUno(new Vector<>(this));
-        if (indice < 0 || indice >= this.tamanioFisico)
-            throw new org.ayed.tda.vector.ExcepcionVector("indice invalido");
-        this.tamanioLogico++;
-        for (int i = indice; i < this.tamanioFisico - 1; i++) {
-            T g = this.datos[i];
-            this.datos[i] = dato;
-            if (i + 1 < this.tamanioFisico - 1)
-                dato = g;
-            else if (i + 1 == tamanioFisico - 1)
-                this.datos[i + 1] = g;
+        if (indice < 0 || indice > tamanioLogico) {
+            throw new ExcepcionVector("Índice inválido");
         }
+        
+        if (tamanioLogico == tamanioFisico) {
+            redimensionarFactorDos();
+        }
+        
+        // Desplazar elementos hacia la derecha
+        for (int i = tamanioLogico; i > indice; i--) {
+            datos[i] = datos[i - 1];
+        }
+        
+        datos[indice] = dato;
+        tamanioLogico++;
     }
 
     /**
      * Elimina el último dato del vector.
      *
      * @return el dato eliminado.
-     * @throws org.ayed.tda.vector.ExcepcionVector si el vector está vacío.
+     * @throws ExcepcionVector si el vector está vacío.
      */
     public T eliminar() {
-        if (this.tamanioLogico <= 0)
-            throw new org.ayed.tda.vector.ExcepcionVector("no ahi datos que eliminar");
-        T eliminado = this.datos[tamanioLogico - 1];
-        this.datos[this.tamanioLogico - 1] = null;
-        redimension_Eliminar_Espacio(new Vector<>(this));
+        if (vacio()) {
+            throw new ExcepcionVector("No hay datos que eliminar");
+        }
+        
+        T eliminado = datos[tamanioLogico - 1];
+        datos[tamanioLogico - 1] = null;
+        tamanioLogico--;
+        reducirTamanio();
+        
         return eliminado;
     }
 
@@ -144,24 +160,29 @@ public class Vector<T> {
      *               No puede ser negativo.
      *               No puede ser mayor o igual que el tamaño del vector.
      * @return el dato eliminado.
-     * @throws org.ayed.tda.vector.ExcepcionVector si el vector está vacío,
+     * @throws ExcepcionVector si el vector está vacío,
      *                         o si el índice no es válido.
      */
     public T eliminar(int indice) {
-        if (indice < 0 || indice >= this.tamanioLogico)
-            throw new org.ayed.tda.vector.ExcepcionVector("indice no valido");
-        T datoeliminado = this.datos[indice];
-        this.datos[indice] = null;
-        T moverdato;
-        for (int i = indice; i < this.tamanioLogico; i++) {
-            if (i + 1 < this.tamanioLogico) {
-                moverdato = this.datos[i + 1];
-            } else
-                moverdato = null;
-            this.datos[i] = moverdato;
+        if (vacio()) {
+            throw new ExcepcionVector("El vector está vacío");
         }
-        redimension_Eliminar_Espacio(new Vector<>(this));
-        return datoeliminado;
+        if (indice < 0 || indice >= tamanioLogico) {
+            throw new ExcepcionVector("Índice no válido");
+        }
+        
+        T datoEliminado = datos[indice];
+        
+        // Desplazar elementos hacia la izquierda
+        for (int i = indice; i < tamanioLogico - 1; i++) {
+            datos[i] = datos[i + 1];
+        }
+        
+        datos[tamanioLogico - 1] = null;
+        tamanioLogico--;
+        reducirTamanio();
+        
+        return datoEliminado;
     }
 
     /**
@@ -171,28 +192,30 @@ public class Vector<T> {
      *               No puede ser negativo.
      *               No puede ser mayor o igual que el tamaño del vector.
      * @return el dato en el índice indicado.
-     * @throws org.ayed.tda.vector.ExcepcionVector si el índice no es válido.
+     * @throws ExcepcionVector si el índice no es válido.
      */
     public T dato(int indice) {
-        if (indice < 0 || indice >= this.tamanioLogico)
-            throw new org.ayed.tda.vector.ExcepcionVector("indice no valido");
-        T dato = this.datos[indice];
-        return dato;
+        if (indice < 0 || indice >= tamanioLogico) {
+            throw new ExcepcionVector("Índice no válido");
+        }
+        return datos[indice];
     }
 
     /**
      * Modifica el dato del vector en el índice indicado
      * por el dato indicado por parámetro.
      *
+     * @param dato   Dato nuevo.
      * @param indice Índice del dato a modificar.
      *               No puede ser negativo.
      *               No puede ser mayor o igual que el tamaño del vector.
-     * @throws org.ayed.tda.vector.ExcepcionVector si el índice no es válido.
+     * @throws ExcepcionVector si el índice no es válido.
      */
     public void modificarDato(T dato, int indice) {
-        if (indice < 0 || indice >= this.tamanioLogico)
-            throw new ExcepcionVector("indice no valido");
-        this.datos[indice] = dato;
+        if (indice < 0 || indice >= tamanioLogico) {
+            throw new ExcepcionVector("Índice no válido");
+        }
+        datos[indice] = dato;
     }
 
     /**
@@ -201,7 +224,7 @@ public class Vector<T> {
      * @return el tamaño del vector.
      */
     public int tamanio() {
-        return this.tamanioLogico;
+        return tamanioLogico;
     }
 
     /**
@@ -213,7 +236,7 @@ public class Vector<T> {
      * @return el tamaño máximo del vector.
      */
     public int tamanioMaximo() {
-        return this.tamanioFisico;
+        return tamanioFisico;
     }
 
     /**
@@ -222,8 +245,19 @@ public class Vector<T> {
      * @return true si el vector está vacío.
      */
     public boolean vacio() {
-        return this.tamanioLogico == 0;
+        return tamanioLogico == 0;
     }
 
+    /**
+     * Elimina todos los elementos del vector y resetea su tamaño lógico a 0.
+     */
+    @SuppressWarnings("unchecked")
+    public void vaciar() {
+        for (int i = 0; i < tamanioLogico; i++) {
+            datos[i] = null;
+        }
+        tamanioLogico = 0;
+        tamanioFisico = 0;
+        datos = (T[]) new Object[tamanioFisico];
+    }
 }
-

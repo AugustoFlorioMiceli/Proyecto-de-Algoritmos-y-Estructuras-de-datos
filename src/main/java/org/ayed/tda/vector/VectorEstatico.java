@@ -10,11 +10,16 @@ public class VectorEstatico<T> {
      *
      * @param tamanio Tamaño físico del vector.
      *                No puede ser negativo.
-     * @throws org.ayed.tda.vector.ExcepcionVector si el tamaño físico es negativo.
+     * @throws ExcepcionVector si el tamaño físico es negativo.
      */
     @SuppressWarnings("unchecked")
     public VectorEstatico(int tamanio) {
-        // Implementar.
+        if (tamanio < 0) {
+            throw new ExcepcionVector("El tamaño no puede ser negativo");
+        }
+        this.tamanioFisico = tamanio;
+        this.tamanioLogico = 0;
+        this.datos = (T[]) new Object[this.tamanioFisico];
     }
 
     /**
@@ -22,21 +27,33 @@ public class VectorEstatico<T> {
      *
      * @param vectorEstatico Vector a copiar.
      *                       No puede ser nulo.
-     * @throws org.ayed.tda.vector.ExcepcionVector si el vector es nulo.
+     * @throws ExcepcionVector si el vector es nulo.
      */
     @SuppressWarnings("unchecked")
     public VectorEstatico(VectorEstatico<T> vectorEstatico) {
-        // Implementar.
+        if (vectorEstatico == null) {
+            throw new ExcepcionVector("El vector no puede ser nulo");
+        }
+        this.tamanioFisico = vectorEstatico.tamanioFisico;
+        this.tamanioLogico = vectorEstatico.tamanioLogico;
+        this.datos = (T[]) new Object[this.tamanioFisico];
+        for (int i = 0; i < this.tamanioLogico; i++) {
+            this.datos[i] = vectorEstatico.datos[i];
+        }
     }
 
     /**
      * Agrega un dato al final del vector.
      *
      * @param dato Dato a agregar.
-     * @throws org.ayed.tda.vector.ExcepcionVector si el vector está lleno.
+     * @throws ExcepcionVector si el vector está lleno.
      */
     public void agregar(T dato) {
-        // Implementar.
+        if (tamanioLogico >= tamanioFisico) {
+            throw new ExcepcionVector("El vector está lleno");
+        }
+        datos[tamanioLogico] = dato;
+        tamanioLogico++;
     }
 
     /**
@@ -55,22 +72,40 @@ public class VectorEstatico<T> {
      * @param indice Índice en el que se inserta el dato.
      *               No puede ser negativo.
      *               No puede ser mayor que el tamaño del vector.
-     * @throws org.ayed.tda.vector.ExcepcionVector si el vector está lleno,
+     * @throws ExcepcionVector si el vector está lleno,
      *                         o si el índice no es válido.
      */
     public void agregar(T dato, int indice) {
-        // Implementar.
+        if (tamanioLogico >= tamanioFisico) {
+            throw new ExcepcionVector("El vector está lleno");
+        }
+        if (indice < 0 || indice > tamanioLogico) {
+            throw new ExcepcionVector("Índice inválido");
+        }
+
+        // Desplazar elementos hacia la derecha
+        for (int i = tamanioLogico; i > indice; i--) {
+            datos[i] = datos[i - 1];
+        }
+
+        datos[indice] = dato;
+        tamanioLogico++;
     }
 
     /**
      * Elimina el último dato del vector.
      *
      * @return el dato eliminado.
-     * @throws org.ayed.tda.vector.ExcepcionVector si el vector está vacío.
+     * @throws ExcepcionVector si el vector está vacío.
      */
     public T eliminar() {
-        // Implementar.
-        return (T) new Object();
+        if (vacio()) {
+            throw new ExcepcionVector("El vector está vacío");
+        }
+        T datoEliminado = datos[tamanioLogico - 1];
+        datos[tamanioLogico - 1] = null;
+        tamanioLogico--;
+        return datoEliminado;
     }
 
     /**
@@ -89,12 +124,27 @@ public class VectorEstatico<T> {
      *               No puede ser negativo.
      *               No puede ser mayor o igual que el tamaño del vector.
      * @return el dato eliminado.
-     * @throws org.ayed.tda.vector.ExcepcionVector si el vector está vacío,
+     * @throws ExcepcionVector si el vector está vacío,
      *                         o si el índice no es válido.
      */
     public T eliminar(int indice) {
-        // Implementar.
-        return (T) new Object();
+        if (vacio()) {
+            throw new ExcepcionVector("El vector está vacío");
+        }
+        if (indice < 0 || indice >= tamanioLogico) {
+            throw new ExcepcionVector("Índice inválido");
+        }
+
+        T datoEliminado = datos[indice];
+
+        // Desplazar elementos hacia la izquierda
+        for (int i = indice; i < tamanioLogico - 1; i++) {
+            datos[i] = datos[i + 1];
+        }
+
+        datos[tamanioLogico - 1] = null;
+        tamanioLogico--;
+        return datoEliminado;
     }
 
     /**
@@ -104,24 +154,30 @@ public class VectorEstatico<T> {
      *               No puede ser negativo.
      *               No puede ser mayor o igual que el tamaño del vector.
      * @return el dato en el índice indicado.
-     * @throws org.ayed.tda.vector.ExcepcionVector si el índice no es válido.
+     * @throws ExcepcionVector si el índice no es válido.
      */
     public T dato(int indice) {
-        // Implementar.
-        return (T) new Object();
+        if (indice < 0 || indice >= tamanioLogico) {
+            throw new ExcepcionVector("Índice inválido");
+        }
+        return datos[indice];
     }
 
     /**
      * Modifica el dato del vector en el índice indicado
      * por el dato indicado por parámetro.
      *
+     * @param dato   Dato nuevo.
      * @param indice Índice del dato a modificar.
      *               No puede ser negativo.
      *               No puede ser mayor o igual que el tamaño del vector.
      * @throws ExcepcionVector si el índice no es válido.
      */
     public void modificarDato(T dato, int indice) {
-        // Implementar.
+        if (indice < 0 || indice >= tamanioLogico) {
+            throw new ExcepcionVector("Índice inválido");
+        }
+        datos[indice] = dato;
     }
 
     /**
@@ -130,8 +186,7 @@ public class VectorEstatico<T> {
      * @return el tamaño del vector.
      */
     public int tamanio() {
-        // Implementar.
-        return 0;
+        return tamanioLogico;
     }
 
     /**
@@ -140,8 +195,7 @@ public class VectorEstatico<T> {
      * @return el tamaño máximo del vector.
      */
     public int tamanioMaximo() {
-        // Implementar.
-        return 0;
+        return tamanioFisico;
     }
 
     /**
@@ -150,7 +204,6 @@ public class VectorEstatico<T> {
      * @return true si el vector está vacío.
      */
     public boolean vacio() {
-        // Implementar.
-        return true;
+        return tamanioLogico == 0;
     }
 }

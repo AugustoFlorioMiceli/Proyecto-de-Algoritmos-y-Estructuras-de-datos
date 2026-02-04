@@ -21,7 +21,7 @@ public class Exotico extends Vehiculo {
      */
     public Exotico(String nombre, int precio, int capacidadGasolina, int velocidadMaxima, int cantidadRuedas) {
 
-        super(nombre, TipoVehiculo.EXOTICO, precio, capacidadGasolina, velocidadMaxima);
+        super(nombre, TipoVehiculo.EXOTICO, precio, capacidadGasolina, velocidadMaxima, cantidadRuedas);
         this.cantidadRuedas = cantidadRuedas;
     }
 

@@ -17,8 +17,9 @@ public class Moto extends Vehiculo {
      * @param precio El precio de la moto
      * @param capacidadGasolina La capacidad máxima de gasolina en litros
      * @param velocidadMaxima La velocidad máxima en km/h
+     * @param ruedas La cantidad de ruedas de la moto
      */
-    public Moto(String nombre, int precio, int capacidadGasolina, int velocidadMaxima) {
-        super(nombre, TipoVehiculo.MOTO, precio, capacidadGasolina, velocidadMaxima);
+    public Moto(String nombre, int precio, int capacidadGasolina, int velocidadMaxima, int ruedas) {
+        super(nombre, TipoVehiculo.MOTO, precio, capacidadGasolina, velocidadMaxima, ruedas);
     }
 }
