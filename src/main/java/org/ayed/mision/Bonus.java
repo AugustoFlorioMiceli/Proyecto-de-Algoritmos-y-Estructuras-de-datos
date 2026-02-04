@@ -111,9 +111,9 @@ public class Bonus {
         {
             mensaje = " 25 Creditos";
         }
-        else if (num == 20000)
+        else if (num == 2000)
         {
-            mensaje = "$20000";
+            mensaje = "$2000";
         }
         return mensaje;
     }

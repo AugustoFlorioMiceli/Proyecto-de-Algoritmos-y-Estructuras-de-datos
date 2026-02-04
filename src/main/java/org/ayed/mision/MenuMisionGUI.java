@@ -67,8 +67,8 @@ public class MenuMisionGUI extends JDialog {
         panelBotones.setBorder(BorderFactory.createEmptyBorder(20, 40, 20, 40));
         panelBotones.setBackground(new Color(45, 45, 48));
 
-        Mision misionFacil = new Mision("Fácil", 1000, 1000, 10, null);
-        Mision misionMedia = new Mision("Moderada", 500, 2500, 20, null);
+        Mision misionFacil = new Mision("Fácil", 200, 1000, 10, null);
+        Mision misionMedia = new Mision("Moderada", 125, 2500, 20, null);
 
         Vector<TipoVehiculo> listaTipos = new Vector<>();
         // Aquí utilizo el .values ya que los elementos son de una clase enum pero los ingreso en un Vector para utilizar el Tda
@@ -78,11 +78,11 @@ public class MenuMisionGUI extends JDialog {
         int indiceRandom = (int) (Math.random() * listaTipos.tamanio());
 
         TipoVehiculo tipoRandom = listaTipos.dato(indiceRandom);
-        Mision misionDificil = new Mision("Difícil", 250, 7500, 50, tipoRandom);
+        Mision misionDificil = new Mision("Difícil", 70, 7500, 50, tipoRandom);
 
-        JButton btnFacil = crearBoton("Fácil (1000 seg) +$1000 +10 créditos", new Color(76, 175, 80));
-        JButton btnMedia = crearBoton("Moderada (500 seg) +$2500 +20 créditos", new Color(255, 193, 7));
-        JButton btnDificil = crearBoton("Difícil (250 seg) +$7500 +50 créditos y Tipo de vehículo limitado", new Color(244, 67, 54));
+        JButton btnFacil = crearBoton("Fácil (200 seg) +$1000 +10 créditos", new Color(76, 175, 80));
+        JButton btnMedia = crearBoton("Moderada (125 seg) +$2500 +20 créditos", new Color(255, 193, 7));
+        JButton btnDificil = crearBoton("Difícil (70 seg) +$7500 +50 créditos y Tipo de vehículo limitado", new Color(244, 67, 54));
         JButton btnSalir = crearBoton("Salir", new Color(120, 120, 120));
 
         btnFacil.addActionListener(e -> prepararMision(misionFacil));
