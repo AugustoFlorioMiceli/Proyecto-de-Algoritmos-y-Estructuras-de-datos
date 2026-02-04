@@ -1,0 +1,14 @@
+JUGADOR
+Nacho
+7000
+100
+GARAJE
+Capacidad,4
+Vehiculos,3
+Audi A4,AUTO,39000,63,0,0.0,240,4
+Mercedes-Benz Clase C,AUTO,41000,66,0,0.0,250,4
+Suzuki GSX-R750,MOTO,13000,36,0,0.0,270,2
+
+
+ZONA_ESPERA
+0

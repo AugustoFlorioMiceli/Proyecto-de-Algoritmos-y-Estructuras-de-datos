@@ -10,8 +10,10 @@
 
 ## Entregables:
 
-1. [Informe de complejidad algorítmica](https://www.enlaceaca.com/)
+1. [Informe de complejidad algorítmica](https://docs.google.com/document/d/1fdgDajvjb2-9004E-GiGbu2jRuFTiDxOGZDRvosue_4/edit?pli=1&tab=t.0)
 2. [Video de demostración del programa](https://www.enlaceaca.com/)
+3. [Diagrama de clases principales UML](https://drive.google.com/file/d/1I-0eicv8o6p6aUppWsyW2znYcQR3BKcM/view?usp=sharing)
+4. [Diagrama de clase ColaPrioridad UML](https://drive.google.com/file/d/1_X7dMCYadvm_fUpbNKZEYO-kVvAwhjBz/view?usp=sharing)
 
 ## Proyecto
 
