@@ -3,10 +3,10 @@
 
 ## Integrantes:
 
-1. APELLIDO, NOMBRE - PADRÓN (Delegado)
-2. APELLIDO, NOMBRE - PADRÓN
-3. APELLIDO, NOMBRE - PADRÓN
-4. APELLIDO, NOMBRE - PADRÓN
+1. Llabres, Ezequiel Marcelo - 112971 (Delegado)
+2. Florio Miceli, Augusto - 113528
+3. Cettour, Ignacio - 111335
+4. Cáceres, Román Eduardo - 113359
 
 ## Entregables:
 
