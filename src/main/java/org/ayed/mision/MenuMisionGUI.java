@@ -100,7 +100,7 @@ public class MenuMisionGUI extends JDialog {
 
     /**
      * Filtra los vehiculos que se pueden usar en la mision
-     * y si ahi te permite seleccionar uno
+     * y si hay te permite seleccionar uno
      * <p><b> Post: el jugador se le informa cuáles vehiculos
      * disponibles tiene para la mision
      * @param mision
