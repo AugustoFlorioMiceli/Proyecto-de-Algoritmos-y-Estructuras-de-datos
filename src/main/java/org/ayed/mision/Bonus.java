@@ -60,37 +60,40 @@ public class Bonus {
     public int obtenerBonus()
     {
         int num = bonusAleatorio();
-        int recompensa = elergirBonus(num);
+        int recompensa = elegirBonus(num);
         return recompensa;
     }
 
     /**
-     * Elige aleatoriamente un número entre 1 y 7 para elegir le bonus
+     * Elige aleatoriamente un número entre 1 y 9 para elegir el bonus
      * @return numero
      */
     public int bonusAleatorio()
     {
-        int num = (int) (Math.random() * (7 - 1 + 1) + 1);
+        int num = (int) (Math.random() * 9) + 1; // Genera del 1 al 9
         return num;
     }
 
     /**
-     * Segun el numero recibido determina
-     * cual es la recompensa
-     * <p><b> Pre: recibe un número válido para recibir la recompensa
+     * Según el número recibido determina cuál es la recompensa
+     * <p><b> Pre: recibe un número válido para recibir la recompensa (1-9)
      * @param num
      * @return recompensa
      */
-    public int elergirBonus(int num)
+    public int elegirBonus(int num)
     {
         int recompensa = 0;
-        if ( 1 < num && num <= 5)
+        if (num >= 1 && num <= 3) // 33.33%
         {
             recompensa = 25;
         }
-        else if ( 5 < num && num <= 7 )
+        else if (num >= 4 && num <= 6) // 33.33%
         {
             recompensa = 2000;
+        }
+        else if (num >= 7 && num <= 9) // 33.33%
+        {
+            recompensa = 0; // o el valor que quieras
         }
         return recompensa;
     }

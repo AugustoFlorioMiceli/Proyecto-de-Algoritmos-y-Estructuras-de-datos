@@ -1,7 +1,7 @@
 package org.ayed.tda.diccionario;
 
 /**
- * Nodo para el uso exclusivo del paquete diccionario (Package-private).
+ * Nodo para el uso exclusivo del paquete diccionario.
  */
 class Nodo<C, V> {
     C clave;

@@ -2,6 +2,7 @@ package org.ayed.tda.conjunto;
 
 import org.ayed.tda.comparador.Comparador;
 import org.ayed.tda.diccionario.DiccionarioOrdenado;
+import org.ayed.tda.iterador.Iterador;
 
 public class ConjuntoOrdenado<T> {
     private final DiccionarioOrdenado<T, Object> datos;
@@ -78,5 +79,14 @@ public class ConjuntoOrdenado<T> {
      */
     public boolean vacio() {
         return datos.vacio();
+    }
+
+    /**
+     * Devuelve un iterador sobre los elementos del conjunto.
+     *
+     * @return Iterador de T.
+     */
+    public Iterador<T> iterar() {
+        return datos.iteradorClaves();
     }
 }

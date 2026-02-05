@@ -1,6 +1,7 @@
 package org.ayed.tda.diccionario;
 
 import org.ayed.tda.comparador.Comparador;
+import org.ayed.tda.iterador.Iterador;
 import org.ayed.tda.lista.Lista;
 import org.ayed.tda.tupla.Tupla;
 
@@ -117,7 +118,7 @@ public class DiccionarioOrdenado<C, V> {
         // Insertar nuevo nodo
         org.ayed.tda.diccionario.Nodo<C, V> nuevoNodo = new org.ayed.tda.diccionario.Nodo<>(clave, valor);
         nuevoNodo.padre = padre;
-        
+
         if (comparacion < 0) {
             padre.hijoIzquierdo = nuevoNodo;
         } else {
@@ -320,7 +321,7 @@ public class DiccionarioOrdenado<C, V> {
         if (nodo == null) {
             return;
         }
-        
+
         // 1. Visitar nodo actual (Raíz)
         lista.agregar(new Tupla<>(nodo.clave, nodo.valor));
 
@@ -444,5 +445,16 @@ public class DiccionarioOrdenado<C, V> {
         nuevoNodo.hijoDerecho = clonarSubarbol(nodo.hijoDerecho, nuevoNodo);
 
         return nuevoNodo;
+    }
+
+    /**
+     * Obtiene un iterador de las claves del diccionario
+     * en orden ascendente.
+     *
+     * @return el iterador.
+     * @see Iterador
+     */
+    public Iterador<C> iteradorClaves() {
+        return new IteradorArbol<>(this.raiz);
     }
 }

@@ -131,6 +131,7 @@ public class Archivos
 
             lector.close();
 
+
             // Procesar JUGADOR
             Jugador jugador = null;
             if (!jugadorLines.vacio()) {
@@ -146,6 +147,7 @@ public class Archivos
                 jugador = new Jugador(nombre, dinero, creditos);
             }
 
+
             // Procesar GARAJE: obtener capacidad y lista de vehiculos
             int capacidad = -1;
             Lista<String> vehiculosGaraje = new Lista<>();
@@ -157,15 +159,16 @@ public class Archivos
                         try { capacidad = Integer.parseInt(p[1]); } catch (NumberFormatException ignored) {}
                     }
                 } else if (gline.startsWith("Vehiculos")) {
-                    // skip count line; actual vehicle entries may follow in garajeLines or in zonaLines
+                    
                     continue;
                 } else {
-                    // posible linea de vehiculo
+                    
                     if (gline.contains(",")) vehiculosGaraje.agregar(gline);
                 }
             }
 
             if (capacidad > -1) garaje.setCapacidadMaxima(capacidad);
+
 
             // Agregar vehiculos de garaje primero
             for (int i = 0; i < vehiculosGaraje.tamanio(); i++) {
@@ -191,6 +194,7 @@ public class Archivos
                 }
             }
 
+
             // Procesar ZONA_ESPERA: si hay lineas de vehiculo, agregarlas; si es un numero, ignorar
             Lista<String> vehiculosZona = new Lista<>();
             for (int i = 0; i < zonaLines.tamanio(); i++) {
@@ -199,6 +203,7 @@ public class Archivos
                 if (zline.contains(",")) vehiculosZona.agregar(zline);
             }
 
+            
             // Agregar vehiculos de zona: llamar a agregarVehiculo hará que, si el garaje está lleno, los coloque en la cola
             for (int i = 0; i < vehiculosZona.tamanio(); i++) {
                 String vline = vehiculosZona.dato(i);

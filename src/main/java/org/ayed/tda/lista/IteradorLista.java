@@ -41,7 +41,7 @@ class IteradorLista<T> implements Iterador<T> {
         this.lista = lista;
 
         if (indice == lista.tamanio()) {
-            this.cursor = null;  // Cursor al final de la lista
+            this.cursor = null;  
             this.indice = lista.tamanio();
             return;
         }
@@ -107,12 +107,12 @@ class IteradorLista<T> implements Iterador<T> {
         if (lista == null || lista.vacio()) {
             return false;
         }
-        
+
         // Si cursor es null, estamos al final, hay anterior si la lista no está vacía
         if (cursor == null) {
             return lista.ultimo != null;
         }
-        
+
         // Si cursor no es null, hay anterior si tiene nodo anterior
         return cursor.obtenerAnterior() != null;
     }
@@ -128,9 +128,9 @@ class IteradorLista<T> implements Iterador<T> {
         if (!hayAnterior()) {
             throw new ExcepcionNoHayDato("No hay un elemento anterior en la lista...");
         }
-        
+
         if (cursor == null) {
-            // Estamos al final, volver al último
+            
             cursor = lista.ultimo;
             indice = lista.tamanio() - 1;
             return;
@@ -149,36 +149,36 @@ class IteradorLista<T> implements Iterador<T> {
         Nodo<T> nuevo = new Nodo<T>(dato);
 
         if (lista.vacio()) {
-            // Lista vacía: el nuevo nodo es primero y último
+            
             lista.primero = lista.ultimo = nuevo;
-            cursor = null;  // Cursor queda al final
+            cursor = null;  
             indice = 1;
         }
         else if (cursor == null) {
-            // Cursor al final: agregar al final de la lista
+            
             nuevo.cambiarAnterior(lista.ultimo);
             lista.ultimo.cambiarSiguiente(nuevo);
             lista.ultimo = nuevo;
-            // El cursor permanece null (al final)
+            
             indice = lista.tamanio() + 1;
         }
         else if (cursor == lista.primero) {
-            // Agregar antes del primero
+            
             nuevo.cambiarSiguiente(cursor);
             cursor.cambiarAnterior(nuevo);
             lista.primero = nuevo;
-            // El cursor permanece en el nodo original
+            
             indice++;
         }
         else {
-            // Agregar en medio: antes del cursor actual
-            Nodo<T> anterior = cursor.obtenerAnterior();
             
+            Nodo<T> anterior = cursor.obtenerAnterior();
+
             nuevo.cambiarAnterior(anterior);
             nuevo.cambiarSiguiente(cursor);
             anterior.cambiarSiguiente(nuevo);
             cursor.cambiarAnterior(nuevo);
-            // El cursor permanece en el nodo original
+            
             indice++;
         }
 
@@ -217,26 +217,26 @@ class IteradorLista<T> implements Iterador<T> {
         Nodo<T> siguiente = cursor.obtenerSiguiente();
 
         if (anterior == null && siguiente == null) {
-            // Único elemento
+            
             lista.primero = lista.ultimo = null;
             cursor = null;
             indice = 0;
         }
         else if (anterior == null) {
-            // Primer elemento
+            
             lista.primero = siguiente;
             siguiente.cambiarAnterior(null);
             cursor = siguiente;
         }
         else if (siguiente == null) {
-            // Último elemento
+           
             lista.ultimo = anterior;
             anterior.cambiarSiguiente(null);
             cursor = null;  // Cursor queda al final
             indice = lista.tamanio();
         }
         else {
-            // Elemento intermedio
+            
             anterior.cambiarSiguiente(siguiente);
             siguiente.cambiarAnterior(anterior);
             cursor = siguiente;

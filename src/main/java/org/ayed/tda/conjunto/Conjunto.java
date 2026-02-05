@@ -1,6 +1,8 @@
 package org.ayed.tda.conjunto;
 
 import org.ayed.tda.diccionario.Diccionario;
+import org.ayed.tda.iterador.Iterador;
+
 
 public class Conjunto<T> {
     private final Diccionario<T, Object> datos;
@@ -10,14 +12,14 @@ public class Conjunto<T> {
      *
      * @param tamanio Cantidad de datos a guardar.
      *                Debe ser positivo.
-     * @throws org.ayed.tda.conjunto.ExcepcionConjunto si el tamaño no es válido.
+     * @throws ExcepcionConjunto si el tamaño no es válido.
      */
-    public Conjunto(int tamanio) {
-        if (tamanio < 0) {
-            throw new org.ayed.tda.conjunto.ExcepcionConjunto("El tamaño no es válido.");
-        }
-        datos = new Diccionario<>(tamanio);
-    }
+     public Conjunto(int tamanio) {
+         if (tamanio < 0) {
+             throw new ExcepcionConjunto("El tamaño no es válido.");
+         }
+         datos = new Diccionario<>(tamanio);
+     }
 
     /**
      * Constructor de copia de Conjunto.
@@ -30,6 +32,23 @@ public class Conjunto<T> {
             throw new ExcepcionConjunto("El conjunto no puede ser nulo.");
         }
         datos = new Diccionario<>(conjunto.datos);
+    }
+
+    /**
+     * Construye un conjunto con un tamaño inicial y un factor de carga dados.
+     * <p>
+     * @param tamanio tamaño inicial del conjunto.
+     *                Debe ser mayor o igual a cero.
+     * @param factorCarga factor de carga utilizado para el crecimiento de la
+     *                    estructura interna.
+     *
+     * @throws ExcepcionConjunto si el tamaño inicial es negativo.
+     */
+    public Conjunto(int tamanio, double factorCarga) {
+        if (tamanio < 0 ) {
+            throw new ExcepcionConjunto("El tamaño no es válido.");
+        }
+        datos = new Diccionario<>(tamanio, factorCarga);
     }
 
     /**
@@ -82,5 +101,29 @@ public class Conjunto<T> {
      */
     public boolean vacio() {
         return datos.vacio();
+    }
+
+    /**
+     * Obtiene un iterador para recorrer los datos del conjunto.
+     *
+     * @return el iterador.
+     */
+    public Iterador<T> iterar() {
+        return datos.obtenerClaves().iterador();
+    }
+
+    /**
+     * Crea un conjunto con un tamaño inicial dado
+     * y un factor de carga por defecto (0.75).
+     *
+     * @param tamanio tamaño inicial del conjunto.
+     *                Debe ser mayor o igual a cero.
+     * @return el conjunto creado.
+     * @throws ExcepcionConjunto si el tamaño inicial es negativo.
+     */
+    public static <T> Conjunto<T> crearConFactor(int tamanio) {
+        double factorCarga = 0.75;
+
+        return new Conjunto<T>(tamanio, factorCarga);
     }
 }

@@ -340,4 +340,25 @@ public class Diccionario<C, V> {
         return true;
     }
 
+    /**
+     * Obtiene una lista de todas las claves.
+     *
+     * @return las claves.
+     */
+    public Lista<C> obtenerClaves() {
+        Lista<C> claves = new Lista<>();
+
+        for (int i = 0; i < tamanioTabla; i++) {
+            Lista<Tupla<C, V>> lista = datos.dato(i);
+            Iterador<Tupla<C, V>> iterador = lista.iterador();
+
+            while (iterador.haySiguiente()) {
+                claves.agregar(iterador.dato().clave());
+                iterador.siguiente();
+            }
+        }
+
+        return claves;
+    }
+
 }
